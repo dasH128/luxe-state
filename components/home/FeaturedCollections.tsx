@@ -1,7 +1,13 @@
 import PropertyCardLarge from "@/components/ui/PropertyCardLarge";
-import { featuredProperties } from "@/data/mockProperties";
+import { fetchFeaturedProperties } from "@/lib/properties";
 
-export default function FeaturedCollections() {
+/**
+ * Server Component — fetches featured properties directly from Supabase.
+ * No props needed: data is owned by this component.
+ */
+export default async function FeaturedCollections() {
+  const properties = await fetchFeaturedProperties();
+
   return (
     <section className="mb-20">
       <div className="flex items-end justify-between mb-8">
@@ -24,7 +30,7 @@ export default function FeaturedCollections() {
         </a>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {featuredProperties.map((property) => (
+        {properties.map((property) => (
           <PropertyCardLarge key={property.id} property={property} />
         ))}
       </div>
