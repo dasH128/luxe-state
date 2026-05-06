@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home Discover Screen - Premium Real Estate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#536351",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#D6E7D3",
+                        "on-primary-container": "#102010",
+                        "secondary": "#586154",
+                        "secondary-container": "#d9e3d2",
+                        "on-secondary-container": "#5c6558",
+                        "tertiary": "#1e4d52",
+                        "tertiary-container": "#38656a",
+                        "background": "#fbf9f6",
+                        "on-background": "#1b1c1a",
+                        "surface": "#F7FBF1",
+                        "on-surface": "#1b1c1a",
+                        "surface-variant": "#e4e2df",
+                        "on-surface-variant": "#434842",
+                        "outline": "#72796F",
+                        "surface-container-low": "#f5f3f0",
+                        "surface-container": "#efeeeb",
+                        "surface-container-high": "#eae8e5",
+                        "surface-container-highest": "#e4e2df",
+                    },
+                    fontFamily: {
+                        "sans": ["Work Sans", "sans-serif"],
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "md": "0.75rem", // 12dp
+                        "lg": "1rem", // 16dp
+                        "xl": "1.75rem",
+                        "full": "9999px"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Material 3 Tonal Elevation */
+        .elevation-1 { background-color: theme('colors.surface-container-low'); }
+        .elevation-2 { background-color: theme('colors.surface-container'); }
+        .elevation-3 { background-color: theme('colors.surface-container-high'); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-display antialiased selection:bg-primary/30 selection:text-on-background">
+<nav class="sticky top-0 z-50 bg-surface-container/95 backdrop-blur-md border-b border-outline/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">apartment</span>
+</div>
+<span class="text-xl font-medium tracking-tight text-on-surface">LuxeEstate</span>
+</div>
+<div class="hidden md:flex items-center space-x-1">
+<a class="text-primary font-semibold text-sm px-4 py-2 rounded-full bg-primary-container" href="#">Buy</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 font-medium text-sm px-4 py-2 rounded-full transition-all" href="#">Rent</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 font-medium text-sm px-4 py-2 rounded-full transition-all" href="#">Sell</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 font-medium text-sm px-4 py-2 rounded-full transition-all" href="#">Saved Homes</a>
+</div>
+<div class="flex items-center space-x-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-surface-container"></span>
+</button>
+<div class="w-px h-8 bg-outline/20 mx-2"></div>
+<button class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-surface-variant overflow-hidden ring-2 ring-transparent hover:ring-primary transition-all">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="User profile portrait smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAWhQZ663Bd08kmzjbOPmUk4UIxYooNONShMEFXLR-DtmVi6Oz-TiaY77SPwFk7g0OobkeZEOMvt6v29mSOD0Xm2g95WbBG3ZjWXmiABOUwGU0LOySRfVDo-JTXQ0-gtwjWxbmue0qDm91m-zEOEZwAW6iRFB1qC1bAU-wkjxm67Sbztq8w7srHkFT9bVEC86qG-FzhOBTomhAurNRmx9l8Yfqabk328NfdKuVLckgCdaPsNFE3yN65MeoRi05GA_gXIMwG4YDIeA"/>
+</div>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+<section class="py-12 md:py-20">
+<div class="max-w-3xl mx-auto text-center space-y-10">
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-on-surface leading-tight">
+                    Find your <span class="relative inline-block">
+<span class="relative z-10 font-semibold italic text-primary">sanctuary</span>
+<span class="absolute bottom-1 left-0 w-full h-4 bg-primary-container -rotate-1 z-0"></span>
+</span>.
+                </h1>
+<div class="relative group max-w-2xl mx-auto">
+<div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl">search</span>
+</div>
+<input class="block w-full pl-14 pr-32 py-5 rounded-full border-none bg-surface-container-high text-on-surface placeholder-on-surface-variant/60 focus:ring-2 focus:ring-primary focus:bg-surface-container-highest transition-all text-lg" placeholder="Search by city, neighborhood, or address..." type="text"/>
+<button class="absolute inset-y-2 right-2 px-8 bg-primary hover:bg-primary/90 text-on-primary font-medium rounded-full transition-all flex items-center justify-center">
+                        Search
+                    </button>
+</div>
+<div class="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4">
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-secondary text-on-primary text-sm font-medium transition-all">
+                        All
+                    </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline/10 hover:bg-surface-container-highest text-sm font-medium transition-all">
+                        House
+                    </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline/10 hover:bg-surface-container-highest text-sm font-medium transition-all">
+                        Apartment
+                    </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline/10 hover:bg-surface-container-highest text-sm font-medium transition-all">
+                        Villa
+                    </button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline/10 hover:bg-surface-container-highest text-sm font-medium transition-all">
+                        Penthouse
+                    </button>
+<div class="w-px h-6 bg-outline/20 mx-2"></div>
+<button class="whitespace-nowrap flex items-center gap-2 px-5 py-2.5 rounded-full text-on-surface font-medium text-sm bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">tune</span> Filters
+                    </button>
+</div>
+</div>
+</section>
+<section class="mb-20">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-light text-on-surface">Featured Collections</h2>
+<p class="text-on-surface-variant mt-2 text-sm">Curated properties for the discerning eye.</p>
+</div>
+<a class="hidden sm:flex items-center gap-2 text-sm font-medium text-primary hover:underline transition-all" href="#">
+                    View all <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Large Container - 16dp radius -->
+<div class="group relative rounded-lg overflow-hidden bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="aspect-[16/10] w-full overflow-hidden relative">
+<img alt="Luxury modern villa exterior with pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Luxury modern villa exterior with pool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCra-FKp81t0_OM8bWD55m2o9OOSnR_v7D0UilyExMImxyIcr9tIMZ2Py3HcC0ra_MtSsBkduMcwxUNKI9_iSXFFr_YRON1SF9hNM3fcYy-uG7N7uusL0Z367WINi1V7_GwfNQx-gsbUqLtzVi4ivFyqFQGb4qBs79bALeSFb6i3_ZnJnI1VVrN-VeZYHjfYyQI5C6zy90N3uxWZpwzIBhNoUDKKQjQ8EOEYPoyPTzhnh6b6AS3dkkFJ8t4xSDC6qjhMrQUoUPnAeM"/>
+<div class="absolute top-4 left-4 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                            Exclusive
+                        </div>
+<button class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-2xl font-medium text-on-surface group-hover:text-primary transition-colors">The Glass Pavilion</h3>
+<p class="text-on-surface-variant text-sm flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-lg text-primary">location_on</span> Beverly Hills, California
+                                </p>
+</div>
+<span class="text-2xl font-bold text-primary">$5,250,000</span>
+</div>
+<div class="flex items-center gap-8 mt-8 pt-6 border-t border-outline/10">
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">bed</span> 5 Beds
+                            </div>
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">bathtub</span> 4.5 Baths
+                            </div>
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">square_foot</span> 4,200 m²
+                            </div>
+</div>
+</div>
+</div>
+<div class="group relative rounded-lg overflow-hidden bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="aspect-[16/10] w-full overflow-hidden relative">
+<img alt="Modern interior living room with view" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern interior living room with view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDurAGHzg_fpQxFal-obkFVy1Q3WLPdueAQpz0itcQiRV-WfvulnBEDJbNeV8J06q4mX7PTtXYVJjX4-mHVr_khZLZxQ_s8f6fruGqzeqALyMu8wEHRK1EsOs9f4_jPmS7FxcdzrDkR88Wz0GjaPLXkTZRoJQfur59rxYRLi-WYcW-VU_gKS39CPLOMlftvqGvW0IOk5tXgst5mJ4WQM-ICN4vkdel9ido9YFUQga0OI10i6NSe5W4owt33-2YRi_b_ltdZW2QZC5s"/>
+<div class="absolute top-4 left-4 bg-tertiary-container text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                            New Arrival
+                        </div>
+<button class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-2xl font-medium text-on-surface group-hover:text-primary transition-colors">Azure Heights Penthouse</h3>
+<p class="text-on-surface-variant text-sm flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-lg text-primary">location_on</span> Downtown, Vancouver
+                                </p>
+</div>
+<span class="text-2xl font-bold text-primary">$3,800,000</span>
+</div>
+<div class="flex items-center gap-8 mt-8 pt-6 border-t border-outline/10">
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">bed</span> 3 Beds
+                            </div>
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">bathtub</span> 3 Baths
+                            </div>
+<div class="flex items-center gap-2.5 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-xl">square_foot</span> 2,100 m²
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-light text-on-surface">New in Market</h2>
+<p class="text-on-surface-variant mt-2 text-sm">Fresh opportunities added this week.</p>
+</div>
+<div class="hidden md:flex bg-surface-container p-1 rounded-full">
+<button class="px-6 py-2 rounded-full text-sm font-semibold bg-primary text-on-primary">All</button>
+<button class="px-6 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface">Buy</button>
+<button class="px-6 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface">Rent</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Small Card - 12dp radius -->
+<article class="bg-surface-container-low rounded-md overflow-hidden hover:bg-surface-container transition-all group cursor-pointer h-full flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Modern white house facade" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern white house facade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuQ9M7U6euA6_cXmYuXnej-N5IuawAW8ds-4G1mzfqmiBc13qXsPhf9_j_zTB8gfEunrBHo8xMsxYwCw_pl8fsxbxRkmyvLR1N9Tiye5ZJG7fwlLn9MwyBanXYhE0emGwp59es1FEyQTRQbmXLUKO74Yj34ZHqrqIkOtMKhP8CmRFvfoHT5LAe10105vUhKNkxIBvtt530nfLigSUTemOOcJMVNmsgactntRJUwOBU_TZzND7BYtDklr8uZcNYlQOK5U74-ufIf-E"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-secondary/90 text-on-primary text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest">
+                            FOR SALE
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-bold text-xl text-on-surface">$850,000</h3>
+</div>
+<h4 class="text-on-surface-variant font-medium truncate mb-1">Modern Family Home</h4>
+<p class="text-on-surface-variant/70 text-xs mb-5">123 Pine St, Seattle</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-outline/10">
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bed</span> 3
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bathtub</span> 2
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">square_foot</span> 120m²
+                            </div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-low rounded-md overflow-hidden hover:bg-surface-container transition-all group cursor-pointer h-full flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Stylish apartment living room" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Stylish apartment living room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4zNatD3vePhIZAi6OHHJKmamYSgeBNSKjEt32tvkkf4s6aBXCF8R4LNfDfPa9leA0t6N1OKOcP358WwZrnosbCBxSM7EaY2_P7qkx3MinRgmHQn7RvleNTwy8cLigMoR3iv0u83chBVbZYI6BcNMcqv80W-l1pIUgIWZcDIXEqtUatrsojSGfM0lTNDZpkBntBUkRY6NB4ZUymYNYvTHXKbO8NZ6N6uoyuuHqcaRWKzHCNXkOR3p-_EVFAHR8QwijIY_m1mefPZ4"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest">
+                            FOR RENT
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-bold text-xl text-on-surface">$3,200<span class="text-sm font-normal opacity-70">/mo</span></h3>
+</div>
+<h4 class="text-on-surface-variant font-medium truncate mb-1">Urban Loft</h4>
+<p class="text-on-surface-variant/70 text-xs mb-5">456 Elm Ave, Portland</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-outline/10">
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bed</span> 1
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bathtub</span> 1
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">square_foot</span> 85m²
+                            </div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-low rounded-md overflow-hidden hover:bg-surface-container transition-all group cursor-pointer h-full flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Cabin in the woods" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Cabin in the woods exterior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARQWC19e7mleUpjb8CWLztEv_svJeRFOaC2i-9r9GctFuX5Barzhfai9wNM1WW8bcGlqdFM32d3KPf7SItom5ijdHOz5rGGQPeT7PlWs8-y9LkfcsHLQqsLxalhxP94XJo76_mAMp7T2dVj3hPKHNzTDLLiS6ujSdSsyo3onxQthp4ZkVE8op92gyTLUUucaGaxO8vJvyhH3HuWB07EPqT1WsW0lr9Of5lUPonjG9eiqE1XiJXTqzXUZQt5JorfPwCO1MioZA_Zro"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-secondary/90 text-on-primary text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest">
+                            FOR SALE
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-bold text-xl text-on-surface">$620,000</h3>
+</div>
+<h4 class="text-on-surface-variant font-medium truncate mb-1">Highland Retreat</h4>
+<p class="text-on-surface-variant/70 text-xs mb-5">789 Mountain Rd, Bend</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-outline/10">
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bed</span> 2
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bathtub</span> 2
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">square_foot</span> 98m²
+                            </div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-low rounded-md overflow-hidden hover:bg-surface-container transition-all group cursor-pointer h-full flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Bright bedroom with large window" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Bright bedroom with large window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGq4Phm0uDzCnjHAsnWpYTBVpOds_M6iOsJuRQQA5eUZHkztGgtc7eh_OE6wBeyW1-iZh7yyhROnvvmqkAZ9tyAWFGXk0FG52zU4kZ_EDLA0U0cRszy7byNXTeWe0_hS53SYmtCTEV8Y1AM-WxiIC38UMa15QwFDjXtCGQOxoh35K0Ol_70vfsxm0VqDbaWkr8tcEbLTLy0NXH_GcpGK4lAXizgxYOIlFWGyau-4OIfPZRpjCBDbz_qu3VlN201UUJGiuM9ajVd-U"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-[10px] font-bold px-2.5 py-1 rounded-full tracking-widest">
+                            FOR RENT
+                        </div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-bold text-xl text-on-surface">$4,500<span class="text-sm font-normal opacity-70">/mo</span></h3>
+</div>
+<h4 class="text-on-surface-variant font-medium truncate mb-1">Sea View Penthouse</h4>
+<p class="text-on-surface-variant/70 text-xs mb-5">321 Ocean Dr, Miami</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-outline/10">
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bed</span> 3
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">bathtub</span> 3
+                            </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant text-xs font-medium">
+<span class="material-symbols-outlined text-lg text-primary">square_foot</span> 180m²
+                            </div>
+</div>
+</div>
+</article>
+</div>
+<div class="mt-16 text-center">
+<button class="px-10 py-3.5 bg-surface-container-high border border-outline/10 hover:bg-primary hover:text-on-primary text-on-surface font-semibold rounded-full transition-all">
+                    Load more properties
+                </button>
+</div>
+</section>
+</main>
+</body></html>
