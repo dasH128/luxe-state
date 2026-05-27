@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "homeTitle": "Descubre tu Hogar - Bienes Raíces Premium",
+    "homeDescription": "Luxe Estate - Encuentra tu santuario"
+  },
+  "nav": {
+    "buy": "Comprar",
+    "rent": "Arrendar",
+    "sell": "Vender",
+    "savedHomes": "Guardados"
+  },
+  "languageSelector": {
+    "label": "Idioma"
+  },
+  "hero": {
+    "findYour": "Encuentra tu",
+    "sanctuary": "santuario",
+    "searchPlaceholder": "Busca por ciudad, barrio o dirección...",
+    "search": "Buscar",
+    "filters": "Filtros"
+  },
+  "propertyTypes": {
+    "all": "Todos",
+    "house": "Casa",
+    "apartment": "Apartamento",
+    "villa": "Villa",
+    "penthouse": "Penthouse"
+  },
+  "filtersModal": {
+    "title": "Filtros",
+    "closeLabel": "Cerrar filtros",
+    "location": "Ubicación",
+    "locationPlaceholder": "Ciudad, barrio o dirección",
+    "priceRange": "Rango de Precio",
+    "anyPrice": "Cualquier precio",
+    "minPrice": "Precio mínimo",
+    "maxPrice": "Precio máximo",
+    "propertyType": "Tipo de Propiedad",
+    "anyType": "Cualquier tipo",
+    "house": "Casa",
+    "apartment": "Apartamento",
+    "condo": "Condominio",
+    "townhouse": "Casa adosada",
+    "bedrooms": "Habitaciones",
+    "bathrooms": "Baños",
+    "amenitiesFeatures": "Servicios e Instalaciones",
+    "amenities": {
+      "pool": "Piscina",
+      "gym": "Gimnasio",
+      "parking": "Estacionamiento",
+      "ac": "Aire Acondicionado",
+      "wifi": "Wifi de alta velocidad",
+      "patio": "Patio / Terraza"
+    },
+    "clearAll": "Limpiar todo",
+    "showHomes": "Ver propiedades"
+  },
+  "featured": {
+    "title": "Colecciones Destacadas",
+    "subtitle": "Propiedades seleccionadas para el ojo más exigente.",
+    "viewAll": "Ver todo"
+  },
+  "newInMarket": {
+    "title": "Nuevas en Mercado",
+    "subtitle": "Oportunidades recientes agregadas esta semana.",
+    "propertiesCount": "{count} propiedades",
+    "noProperties": "No se encontraron propiedades.",
+    "all": "Todos",
+    "buy": "Comprar",
+    "rent": "Arrendar"
+  },
+  "propertyCard": {
+    "beds": "Hab.",
+    "baths": "Baños",
+    "perMonth": "/mes"
+  },
+  "pagination": {
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "prevAriaLabel": "Página anterior",
+    "nextAriaLabel": "Página siguiente",
+    "ariaLabel": "Paginación de propiedades"
+  },
+  "gallery": {
+    "viewAllPhotos": "Ver todas las fotos",
+    "photoCount": "Foto {index} de {total}",
+    "new": "Nuevo"
+  },
+  "map": {
+    "approximateLocation": "Ubicación aproximada",
+    "loading": "Cargando mapa..."
+  },
+  "propertyDetail": {
+    "notFoundTitle": "Propiedad No Encontrada - Luxe Estate",
+    "notFoundDescription": "La propiedad que busca no está disponible.",
+    "features": "Características",
+    "areaLabel": "M² de Área",
+    "bedroomsLabel": "Habitaciones",
+    "bathroomsLabel": "Baños",
+    "garageLabel": "Cochera",
+    "about": "Acerca de esta propiedad",
+    "amenities": "Servicios e Instalaciones",
+    "noDescription": "No hay descripción disponible para esta propiedad.",
+    "estimatedPayment": "Pago Estimado",
+    "mortgageFrom": "Desde {amount}/mes con un 20% de enganche",
+    "calculateMortgage": "Calcular Hipoteca",
+    "featuredAgent": "Agente Destacado",
+    "scheduleVisit": "Agendar Visita",
+    "contactAgent": "Contactar Agente",
+    "perMonth": "/mes",
+    "footer": "© {year} LuxeEstate Inc. Todos los derechos reservados."
+  }
+}

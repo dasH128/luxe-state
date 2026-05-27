@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { PaginationMeta } from "@/lib/properties";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 interface PaginationControlsProps {
   pagination: PaginationMeta;
+  t: Dictionary["pagination"];
 }
 
-export default function PaginationControls({
-  pagination,
-}: PaginationControlsProps) {
+export default function PaginationControls({ pagination, t }: PaginationControlsProps) {
+  const { lang } = useParams<{ lang?: string }>();
+  const locale = lang ?? "en";
+
   const { page, totalPages, hasPrevPage, hasNextPage } = pagination;
 
   if (totalPages <= 1) return null;
@@ -19,41 +23,44 @@ export default function PaginationControls({
   const delta = 2;
   const start = Math.max(1, page - delta);
   const end = Math.min(totalPages, page + delta);
-  for (let i = start; i <= end; i++) {
-    pageNumbers.push(i);
-  }
+  for (let i = start; i <= end; i++) pageNumbers.push(i);
+
+  /** Build a locale-aware paginated URL, preserving existing search params. */
+  const pageHref = (p: number) => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      params.set("page", String(p));
+      return `/${locale}?${params.toString()}`;
+    }
+    return `/${locale}?page=${p}`;
+  };
+
+  const btnBase =
+    "flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200";
+  const btnActive =
+    "bg-surface-container-high border border-outline/10 text-on-surface hover:bg-primary hover:text-on-primary";
+  const btnDisabled =
+    "bg-surface-container-low border border-outline/10 text-on-surface-variant opacity-40 cursor-not-allowed";
 
   return (
     <nav
       className="mt-16 flex items-center justify-center gap-2"
-      aria-label="Property listing pagination"
+      aria-label={t.ariaLabel}
     >
       {/* Previous */}
       {hasPrevPage ? (
         <Link
-          href={`/?page=${page - 1}`}
-          className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium
-                     bg-surface-container-high border border-outline/10
-                     text-on-surface hover:bg-primary hover:text-on-primary
-                     transition-all duration-200"
-          aria-label="Previous page"
+          href={pageHref(page - 1)}
+          className={`${btnBase} ${btnActive}`}
+          aria-label={t.prevAriaLabel}
         >
-          <span className="material-symbols-outlined text-base leading-none">
-            arrow_back
-          </span>
-          Prev
+          <span className="material-symbols-outlined text-base leading-none">arrow_back</span>
+          {t.prev}
         </Link>
       ) : (
-        <span
-          className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium
-                     bg-surface-container-low border border-outline/10
-                     text-on-surface-variant opacity-40 cursor-not-allowed"
-          aria-disabled="true"
-        >
-          <span className="material-symbols-outlined text-base leading-none">
-            arrow_back
-          </span>
-          Prev
+        <span className={`${btnBase} ${btnDisabled}`} aria-disabled="true">
+          <span className="material-symbols-outlined text-base leading-none">arrow_back</span>
+          {t.prev}
         </span>
       )}
 
@@ -61,10 +68,8 @@ export default function PaginationControls({
       {start > 1 && (
         <>
           <Link
-            href="/?page=1"
-            className="w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium
-                       bg-surface-container-high border border-outline/10
-                       text-on-surface hover:bg-primary hover:text-on-primary transition-all duration-200"
+            href={pageHref(1)}
+            className="w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium bg-surface-container-high border border-outline/10 text-on-surface hover:bg-primary hover:text-on-primary transition-all duration-200"
           >
             1
           </Link>
@@ -78,14 +83,13 @@ export default function PaginationControls({
       {pageNumbers.map((p) => (
         <Link
           key={p}
-          href={`/?page=${p}`}
-          className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-semibold
-                      transition-all duration-200 ${
-                        p === page
-                          ? "bg-primary text-on-primary shadow-lg shadow-primary/20"
-                          : "bg-surface-container-high border border-outline/10 text-on-surface hover:bg-primary hover:text-on-primary"
-                      }`}
+          href={pageHref(p)}
           aria-current={p === page ? "page" : undefined}
+          className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-semibold transition-all duration-200 ${
+            p === page
+              ? "bg-primary text-on-primary shadow-lg shadow-primary/20"
+              : "bg-surface-container-high border border-outline/10 text-on-surface hover:bg-primary hover:text-on-primary"
+          }`}
         >
           {p}
         </Link>
@@ -98,10 +102,8 @@ export default function PaginationControls({
             <span className="text-on-surface-variant text-sm px-1">…</span>
           )}
           <Link
-            href={`/?page=${totalPages}`}
-            className="w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium
-                       bg-surface-container-high border border-outline/10
-                       text-on-surface hover:bg-primary hover:text-on-primary transition-all duration-200"
+            href={pageHref(totalPages)}
+            className="w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium bg-surface-container-high border border-outline/10 text-on-surface hover:bg-primary hover:text-on-primary transition-all duration-200"
           >
             {totalPages}
           </Link>
@@ -111,29 +113,17 @@ export default function PaginationControls({
       {/* Next */}
       {hasNextPage ? (
         <Link
-          href={`/?page=${page + 1}`}
-          className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium
-                     bg-surface-container-high border border-outline/10
-                     text-on-surface hover:bg-primary hover:text-on-primary
-                     transition-all duration-200"
-          aria-label="Next page"
+          href={pageHref(page + 1)}
+          className={`${btnBase} ${btnActive}`}
+          aria-label={t.nextAriaLabel}
         >
-          Next
-          <span className="material-symbols-outlined text-base leading-none">
-            arrow_forward
-          </span>
+          {t.next}
+          <span className="material-symbols-outlined text-base leading-none">arrow_forward</span>
         </Link>
       ) : (
-        <span
-          className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium
-                     bg-surface-container-low border border-outline/10
-                     text-on-surface-variant opacity-40 cursor-not-allowed"
-          aria-disabled="true"
-        >
-          Next
-          <span className="material-symbols-outlined text-base leading-none">
-            arrow_forward
-          </span>
+        <span className={`${btnBase} ${btnDisabled}`} aria-disabled="true">
+          {t.next}
+          <span className="material-symbols-outlined text-base leading-none">arrow_forward</span>
         </span>
       )}
     </nav>

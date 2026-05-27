@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Work_Sans } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -9,17 +10,29 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Home Discover Screen - Premium Real Estate",
-  description: "Luxe Estate - Find your sanctuary",
+  title: "Luxe Estate — Premium Real Estate",
+  description: "Luxe Estate — Find your sanctuary",
 };
 
-export default function RootLayout({
+/**
+ * Root layout.
+ *
+ * The `lang` attribute is populated from the `x-locale` header injected
+ * by proxy.ts, which ensures it always matches the locale in the URL path.
+ */
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await headers();
+  const locale = headersList.get("x-locale") ?? "en";
+
   return (
-    <html lang="en" className={`${workSans.variable} antialiased h-full`}>
+    <html
+      lang={locale}
+      className={`${workSans.variable} antialiased h-full`}
+    >
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"

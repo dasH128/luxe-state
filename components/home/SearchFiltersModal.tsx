@@ -1,15 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const AMENITIES = [
-  { id: "pool", icon: "pool", label: "Swimming Pool" },
-  { id: "gym", icon: "fitness_center", label: "Gym" },
-  { id: "parking", icon: "local_parking", label: "Parking" },
-  { id: "ac", icon: "ac_unit", label: "Air Conditioning" },
-  { id: "wifi", icon: "wifi", label: "High-speed Wifi" },
-  { id: "patio", icon: "deck", label: "Patio / Terrace" },
-] as const;
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export interface ModalFilters {
   location: string;
@@ -21,12 +13,14 @@ export interface ModalFilters {
 }
 
 interface SearchFiltersModalProps {
+  t: Dictionary["filtersModal"];
   onClose: () => void;
   /** Called when the user presses "Show homes". Receives current filter values. */
   onApply: (filters: ModalFilters) => void;
 }
 
 export default function SearchFiltersModal({
+  t,
   onClose,
   onApply,
 }: SearchFiltersModalProps) {
@@ -39,6 +33,16 @@ export default function SearchFiltersModal({
   const [selectedAmenities, setSelectedAmenities] = useState<Set<string>>(
     new Set(["pool", "wifi"])
   );
+
+  // Build amenity list from translated labels
+  const AMENITIES = [
+    { id: "pool", icon: "pool", label: t.amenities.pool },
+    { id: "gym", icon: "fitness_center", label: t.amenities.gym },
+    { id: "parking", icon: "local_parking", label: t.amenities.parking },
+    { id: "ac", icon: "ac_unit", label: t.amenities.ac },
+    { id: "wifi", icon: "wifi", label: t.amenities.wifi },
+    { id: "patio", icon: "deck", label: t.amenities.patio },
+  ] as const;
 
   // Close on Escape key
   useEffect(() => {
@@ -83,7 +87,7 @@ export default function SearchFiltersModal({
   const priceLabel =
     minPrice || maxPrice
       ? `$${minPrice || "–"} – $${maxPrice || "–"}`
-      : "Any price";
+      : t.anyPrice;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -99,11 +103,11 @@ export default function SearchFiltersModal({
 
         {/* ── Header ── */}
         <header className="px-6 py-4 flex justify-between items-center bg-surface-container-high sticky top-0 z-30">
-          <h1 className="text-xl font-medium text-on-surface">Filters</h1>
+          <h1 className="text-xl font-medium text-on-surface">{t.title}</h1>
           <button
             onClick={onClose}
             className="p-2 rounded-full hover:bg-on-surface/5 transition-colors text-on-surface-variant"
-            aria-label="Close filters"
+            aria-label={t.closeLabel}
           >
             <span className="material-symbols-outlined">close</span>
           </button>
@@ -115,7 +119,7 @@ export default function SearchFiltersModal({
           {/* 1 · Location */}
           <section>
             <label className="block text-sm font-medium text-on-surface-variant mb-3">
-              Location
+              {t.location}
             </label>
             <div className="relative group">
               <span className="material-symbols-outlined absolute left-4 top-3 text-on-surface-variant group-focus-within:text-primary transition-colors">
@@ -123,7 +127,7 @@ export default function SearchFiltersModal({
               </span>
               <input
                 className="w-full pl-12 pr-4 py-3 bg-surface-container-low border-0 rounded-xl text-on-surface placeholder:text-on-surface-variant/60 focus:ring-2 focus:ring-primary focus:bg-surface-container-highest transition-all outline-none"
-                placeholder="City, neighborhood, or address"
+                placeholder={t.locationPlaceholder}
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -135,7 +139,7 @@ export default function SearchFiltersModal({
           <section>
             <div className="flex justify-between items-end mb-4">
               <label className="block text-sm font-medium text-on-surface-variant">
-                Price Range
+                {t.priceRange}
               </label>
               <span className="text-sm font-semibold text-primary">{priceLabel}</span>
             </div>
@@ -153,7 +157,7 @@ export default function SearchFiltersModal({
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-surface-container-low p-3 rounded-xl border border-outline/30 focus-within:border-primary transition-colors">
                 <label className="block text-[11px] text-on-surface-variant font-medium mb-1">
-                  Min Price
+                  {t.minPrice}
                 </label>
                 <div className="flex items-center">
                   <span className="text-on-surface-variant mr-1">$</span>
@@ -167,7 +171,7 @@ export default function SearchFiltersModal({
               </div>
               <div className="bg-surface-container-low p-3 rounded-xl border border-outline/30 focus-within:border-primary transition-colors">
                 <label className="block text-[11px] text-on-surface-variant font-medium mb-1">
-                  Max Price
+                  {t.maxPrice}
                 </label>
                 <div className="flex items-center">
                   <span className="text-on-surface-variant mr-1">$</span>
@@ -188,7 +192,7 @@ export default function SearchFiltersModal({
             {/* Property Type */}
             <div className="space-y-3">
               <label className="block text-sm font-medium text-on-surface-variant">
-                Property Type
+                {t.propertyType}
               </label>
               <div className="relative">
                 <select
@@ -196,11 +200,11 @@ export default function SearchFiltersModal({
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
                 >
-                  <option>Any Type</option>
-                  <option>House</option>
-                  <option>Apartment</option>
-                  <option>Condo</option>
-                  <option>Townhouse</option>
+                  <option value="Any Type">{t.anyType}</option>
+                  <option value="House">{t.house}</option>
+                  <option value="Apartment">{t.apartment}</option>
+                  <option value="Condo">{t.condo}</option>
+                  <option value="Townhouse">{t.townhouse}</option>
                 </select>
                 <span className="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none">
                   expand_more
@@ -212,7 +216,7 @@ export default function SearchFiltersModal({
             <div className="space-y-4">
               {/* Beds */}
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-on-surface">Bedrooms</span>
+                <span className="text-sm font-medium text-on-surface">{t.bedrooms}</span>
                 <div className="flex items-center space-x-3 bg-primary-container/30 rounded-full p-1 border border-outline/30">
                   <button
                     onClick={() => setBedrooms((n) => Math.max(0, n - 1))}
@@ -236,7 +240,7 @@ export default function SearchFiltersModal({
 
               {/* Baths */}
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-on-surface">Bathrooms</span>
+                <span className="text-sm font-medium text-on-surface">{t.bathrooms}</span>
                 <div className="flex items-center space-x-3 bg-primary-container/30 rounded-full p-1 border border-outline/30">
                   <button
                     onClick={() => setBathrooms((n) => Math.max(0, n - 1))}
@@ -263,7 +267,7 @@ export default function SearchFiltersModal({
           {/* 4 · Amenities */}
           <section>
             <label className="block text-sm font-medium text-on-surface-variant mb-4">
-              Amenities &amp; Features
+              {t.amenitiesFeatures}
             </label>
             <div className="flex flex-wrap gap-2">
               {AMENITIES.map(({ id, icon, label }) => {
@@ -297,13 +301,13 @@ export default function SearchFiltersModal({
             onClick={clearAll}
             className="text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors"
           >
-            Clear all
+            {t.clearAll}
           </button>
           <button
             onClick={handleApply}
             className="bg-primary hover:brightness-110 text-on-primary px-8 h-12 rounded-full font-medium shadow-sm transition-all flex items-center gap-2 active:scale-95"
           >
-            Show homes
+            {t.showHomes}
             <span className="material-symbols-outlined text-lg">arrow_forward</span>
           </button>
         </footer>

@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "homeTitle": "Scopri la Tua Casa - Immobili Premium",
+    "homeDescription": "Luxe Estate - Trova il tuo rifugio"
+  },
+  "nav": {
+    "buy": "Acquistare",
+    "rent": "Affittare",
+    "sell": "Vendere",
+    "savedHomes": "Preferiti"
+  },
+  "languageSelector": {
+    "label": "Lingua"
+  },
+  "hero": {
+    "findYour": "Trova il tuo",
+    "sanctuary": "rifugio",
+    "searchPlaceholder": "Cerca per città, quartiere o indirizzo...",
+    "search": "Cerca",
+    "filters": "Filtri"
+  },
+  "propertyTypes": {
+    "all": "Tutti",
+    "house": "Casa",
+    "apartment": "Appartamento",
+    "villa": "Villa",
+    "penthouse": "Attico"
+  },
+  "filtersModal": {
+    "title": "Filtri",
+    "closeLabel": "Chiudi filtri",
+    "location": "Posizione",
+    "locationPlaceholder": "Città, quartiere o indirizzo",
+    "priceRange": "Fascia di Prezzo",
+    "anyPrice": "Qualsiasi prezzo",
+    "minPrice": "Prezzo minimo",
+    "maxPrice": "Prezzo massimo",
+    "propertyType": "Tipo di Immobile",
+    "anyType": "Qualsiasi tipo",
+    "house": "Casa",
+    "apartment": "Appartamento",
+    "condo": "Condominio",
+    "townhouse": "Villetta a Schiera",
+    "bedrooms": "Camere da letto",
+    "bathrooms": "Bagni",
+    "amenitiesFeatures": "Servizi e Caratteristiche",
+    "amenities": {
+      "pool": "Piscina",
+      "gym": "Palestra",
+      "parking": "Parcheggio",
+      "ac": "Aria Condizionata",
+      "wifi": "Wifi ad alta velocità",
+      "patio": "Patio / Terrazza"
+    },
+    "clearAll": "Cancella tutto",
+    "showHomes": "Mostra immobili"
+  },
+  "featured": {
+    "title": "Collezioni in Evidenza",
+    "subtitle": "Immobili selezionati per l'occhio più esigente.",
+    "viewAll": "Vedi tutto"
+  },
+  "newInMarket": {
+    "title": "Novità nel Mercato",
+    "subtitle": "Nuove opportunità aggiunte questa settimana.",
+    "propertiesCount": "{count} immobili",
+    "noProperties": "Nessun immobile trovato.",
+    "all": "Tutti",
+    "buy": "Acquistare",
+    "rent": "Affittare"
+  },
+  "propertyCard": {
+    "beds": "Camere",
+    "baths": "Bagni",
+    "perMonth": "/mese"
+  },
+  "pagination": {
+    "prev": "Precedente",
+    "next": "Successivo",
+    "prevAriaLabel": "Pagina precedente",
+    "nextAriaLabel": "Pagina successiva",
+    "ariaLabel": "Paginazione immobili"
+  },
+  "gallery": {
+    "viewAllPhotos": "Vedi tutte le foto",
+    "photoCount": "Foto {index} di {total}",
+    "new": "Nuovo"
+  },
+  "map": {
+    "approximateLocation": "Posizione approssimativa",
+    "loading": "Caricamento mappa..."
+  },
+  "propertyDetail": {
+    "notFoundTitle": "Immobile Non Trovato - Luxe Estate",
+    "notFoundDescription": "L'immobile che stai cercando non è disponibile.",
+    "features": "Caratteristiche",
+    "areaLabel": "M² di Area",
+    "bedroomsLabel": "Camere da letto",
+    "bathroomsLabel": "Bagni",
+    "garageLabel": "Garage",
+    "about": "Informazioni su questo immobile",
+    "amenities": "Servizi e Impianti",
+    "noDescription": "Nessuna descrizione disponibile per questo immobile.",
+    "estimatedPayment": "Pagamento Stimato",
+    "mortgageFrom": "Da {amount}/mese con acconto del 20%",
+    "calculateMortgage": "Calcola Mutuo",
+    "featuredAgent": "Agente in Evidenza",
+    "scheduleVisit": "Prenota una Visita",
+    "contactAgent": "Contatta l'Agente",
+    "perMonth": "/mese",
+    "footer": "© {year} LuxeEstate Inc. Tutti i diritti riservati."
+  }
+}

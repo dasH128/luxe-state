@@ -1,9 +1,37 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import NavBar from "@/components/layout/NavBar";
 import HeroSection from "@/components/home/HeroSection";
 import FeaturedCollections from "@/components/home/FeaturedCollections";
 import NewInMarket from "@/components/home/NewInMarket";
 import { fetchNewInMarketProperties, PropertyFilters } from "@/lib/properties";
+import { getDictionary, hasLocale } from "@/lib/i18n/dictionaries";
+
+interface HomePageProps {
+  params: Promise<{ lang: string }>;
+  searchParams: Promise<{
+    page?: string;
+    location?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    type?: string;
+    beds?: string;
+    baths?: string;
+  }>;
+}
+
+export async function generateMetadata({
+  params,
+}: HomePageProps): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const dict = await getDictionary(lang);
+  return {
+    title: dict.metadata.homeTitle,
+    description: dict.metadata.homeDescription,
+  };
+}
 
 /**
  * Home page — Server Component.
@@ -23,19 +51,13 @@ import { fetchNewInMarketProperties, PropertyFilters } from "@/lib/properties";
  * FeaturedCollections is hidden whenever any filter is active — showing
  * featured properties mixed with filtered results is confusing for users.
  */
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    page?: string;
-    location?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    type?: string;
-    beds?: string;
-    baths?: string;
-  }>;
-}) {
+export default async function HomePage({ params, searchParams }: HomePageProps) {
+  const { lang } = await params;
+
+  if (!hasLocale(lang)) notFound();
+
+  const dict = await getDictionary(lang);
+
   const {
     page: pageParam,
     location,
@@ -46,10 +68,8 @@ export default async function Home({
     baths,
   } = await searchParams;
 
-  // Coerce to a safe integer, defaulting to page 1
   const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
 
-  // Build filters — only include defined, valid values
   const filters: PropertyFilters = {};
   if (location?.trim()) filters.location = location.trim();
   if (minPrice) {
@@ -70,7 +90,6 @@ export default async function Home({
     if (!isNaN(n) && n > 0) filters.minBathrooms = n;
   }
 
-  // Any active filter → hide featured section to keep results unambiguous
   const hasActiveFilters = !!(
     filters.location ||
     filters.minPrice != null ||
@@ -84,19 +103,30 @@ export default async function Home({
 
   return (
     <>
-      <NavBar />
+      <NavBar tNav={dict.nav} tLang={dict.languageSelector} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         {/*
           HeroSection uses useSearchParams() internally, which requires
           a Suspense boundary to avoid blocking the static shell.
         */}
         <Suspense>
-          <HeroSection />
+          <HeroSection
+            tHero={dict.hero}
+            tTypes={dict.propertyTypes}
+            tModal={dict.filtersModal}
+          />
         </Suspense>
 
-        {!hasActiveFilters && <FeaturedCollections />}
+        {!hasActiveFilters && (
+          <FeaturedCollections tFeatured={dict.featured} tCard={dict.propertyCard} />
+        )}
 
-        <NewInMarket paginatedData={paginatedData} />
+        <NewInMarket
+          paginatedData={paginatedData}
+          tMarket={dict.newInMarket}
+          tCard={dict.propertyCard}
+          tPagination={dict.pagination}
+        />
       </main>
     </>
   );

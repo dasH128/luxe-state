@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "homeTitle": "Home Discover Screen - Premium Real Estate",
+    "homeDescription": "Luxe Estate - Find your sanctuary"
+  },
+  "nav": {
+    "buy": "Buy",
+    "rent": "Rent",
+    "sell": "Sell",
+    "savedHomes": "Saved Homes"
+  },
+  "languageSelector": {
+    "label": "Language"
+  },
+  "hero": {
+    "findYour": "Find your",
+    "sanctuary": "sanctuary",
+    "searchPlaceholder": "Search by city, neighborhood, or address...",
+    "search": "Search",
+    "filters": "Filters"
+  },
+  "propertyTypes": {
+    "all": "All",
+    "house": "House",
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "penthouse": "Penthouse"
+  },
+  "filtersModal": {
+    "title": "Filters",
+    "closeLabel": "Close filters",
+    "location": "Location",
+    "locationPlaceholder": "City, neighborhood, or address",
+    "priceRange": "Price Range",
+    "anyPrice": "Any price",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "propertyType": "Property Type",
+    "anyType": "Any Type",
+    "house": "House",
+    "apartment": "Apartment",
+    "condo": "Condo",
+    "townhouse": "Townhouse",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "amenitiesFeatures": "Amenities & Features",
+    "amenities": {
+      "pool": "Swimming Pool",
+      "gym": "Gym",
+      "parking": "Parking",
+      "ac": "Air Conditioning",
+      "wifi": "High-speed Wifi",
+      "patio": "Patio / Terrace"
+    },
+    "clearAll": "Clear all",
+    "showHomes": "Show homes"
+  },
+  "featured": {
+    "title": "Featured Collections",
+    "subtitle": "Curated properties for the discerning eye.",
+    "viewAll": "View all"
+  },
+  "newInMarket": {
+    "title": "New in Market",
+    "subtitle": "Fresh opportunities added this week.",
+    "propertiesCount": "{count} properties",
+    "noProperties": "No properties found.",
+    "all": "All",
+    "buy": "Buy",
+    "rent": "Rent"
+  },
+  "propertyCard": {
+    "beds": "Beds",
+    "baths": "Baths",
+    "perMonth": "/mo"
+  },
+  "pagination": {
+    "prev": "Prev",
+    "next": "Next",
+    "prevAriaLabel": "Previous page",
+    "nextAriaLabel": "Next page",
+    "ariaLabel": "Property listing pagination"
+  },
+  "gallery": {
+    "viewAllPhotos": "View all photos",
+    "photoCount": "Photo {index} of {total}",
+    "new": "New"
+  },
+  "map": {
+    "approximateLocation": "Approximate location",
+    "loading": "Loading map..."
+  },
+  "propertyDetail": {
+    "notFoundTitle": "Property Not Found - Luxe Estate",
+    "notFoundDescription": "The property you are looking for is not available.",
+    "features": "Features",
+    "areaLabel": "Sq Ft Area",
+    "bedroomsLabel": "Bedrooms",
+    "bathroomsLabel": "Bathrooms",
+    "garageLabel": "Garage",
+    "about": "About this property",
+    "amenities": "Amenities & Facilities",
+    "noDescription": "No description available for this property.",
+    "estimatedPayment": "Estimated Payment",
+    "mortgageFrom": "From {amount}/mo with 20% down payment",
+    "calculateMortgage": "Calculate Mortgage",
+    "featuredAgent": "Featured Agent",
+    "scheduleVisit": "Schedule Visit",
+    "contactAgent": "Contact Agent",
+    "perMonth": "/mo",
+    "footer": "© {year} LuxeEstate Inc. All rights reserved."
+  }
+}

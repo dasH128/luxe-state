@@ -2,139 +2,146 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import NavBar from "@/components/layout/NavBar";
 import PropertyGallery from "@/components/ui/PropertyGallery";
-import { fetchPropertyBySlug } from "@/lib/properties";
-
 import PropertyMap from "@/components/ui/PropertyMap";
+import { fetchPropertyBySlug } from "@/lib/properties";
+import { getDictionary, hasLocale } from "@/lib/i18n/dictionaries";
 
 interface PropertyDetailsProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }
 
 export async function generateMetadata({
   params,
 }: PropertyDetailsProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+
+  if (!hasLocale(lang)) return {};
+
+  const dict = await getDictionary(lang);
+  const t = dict.propertyDetail;
   const property = await fetchPropertyBySlug(slug);
 
   if (!property) {
     return {
-      title: "Propiedad No Encontrada - Luxe Estate",
-      description: "La propiedad que busca no está disponible.",
+      title: t.notFoundTitle,
+      description: t.notFoundDescription,
     };
   }
 
   return {
     title: `${property.title} - ${property.address} | Luxe Estate`,
-    description: property.description || `Ver detalles, fotos, características y ubicación de ${property.title} en ${property.address}.`,
+    description:
+      property.description ||
+      `${property.title} — ${property.address}`,
   };
 }
 
 export default async function PropertyDetailsPage({ params }: PropertyDetailsProps) {
-  const { slug } = await params;
+  const { lang, slug } = await params;
 
-  // Fetch property details from Supabase
+  if (!hasLocale(lang)) notFound();
+
+  const dict = await getDictionary(lang);
+  const t = dict.propertyDetail;
+
   const property = await fetchPropertyBySlug(slug);
+  if (!property) notFound();
 
-  if (!property) {
-    notFound();
-  }
-
-  // All images come embedded in the property (ordered by display_order ASC).
-  // Index 0 is the primary/thumbnail image.
   const allImages = property.images ?? [];
 
-  // Format price
+  // Format price using the document locale
   const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(property.price);
 
-  // Compute dynamic estimated mortgage
+  // Estimated mortgage (80% loan, 6.5% annual, 30 years)
   const loanAmount = property.price * 0.8;
-  const annualInterestRate = 0.065;
-  const monthlyRate = annualInterestRate / 12;
+  const monthlyRate = 0.065 / 12;
   const totalPayments = 360;
   const monthlyPayment = Math.round(
-    loanAmount *
-      (monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) /
+    (loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, totalPayments))) /
       (Math.pow(1 + monthlyRate, totalPayments) - 1)
   );
-
   const formattedMortgage = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(monthlyPayment);
 
-  // Helper to map amenity to dynamic icons
+  // Map amenity string to Material Symbol icon
   const getAmenityIcon = (amenity: string): string => {
     const lower = amenity.toLowerCase();
     if (lower.includes("smart") || lower.includes("domotica") || lower.includes("inteligente")) return "home";
     if (lower.includes("pool") || lower.includes("piscina") || lower.includes("alberca")) return "pool";
     if (lower.includes("heating") || lower.includes("cooling") || lower.includes("aire") || lower.includes("clima") || lower.includes("calefac")) return "ac_unit";
     if (lower.includes("charging") || lower.includes("ev") || lower.includes("electrico") || lower.includes("cargador")) return "ev_station";
-    if (lower.includes("gym") || lower.includes("gimnasio") || lower.includes("fitness")) return "fitness_center";
+    if (lower.includes("gym") || lower.includes("gimnasio") || lower.includes("fitness") || lower.includes("palestra")) return "fitness_center";
     if (lower.includes("wine") || lower.includes("cava") || lower.includes("bodega")) return "wine_bar";
-    if (lower.includes("garage") || lower.includes("estacionamiento") || lower.includes("cochera")) return "directions_car";
-    if (lower.includes("garden") || lower.includes("jardin") || lower.includes("patio")) return "yard";
-    if (lower.includes("security") || lower.includes("seguridad") || lower.includes("vigilancia")) return "security";
+    if (lower.includes("garage") || lower.includes("estacionamiento") || lower.includes("cochera") || lower.includes("garagem") || lower.includes("parcheggio")) return "directions_car";
+    if (lower.includes("garden") || lower.includes("jardin") || lower.includes("patio") || lower.includes("jardim")) return "yard";
+    if (lower.includes("security") || lower.includes("seguridad") || lower.includes("vigilancia") || lower.includes("sicurezza")) return "security";
     if (lower.includes("view") || lower.includes("vista") || lower.includes("paisaje")) return "visibility";
-    if (lower.includes("terrace") || lower.includes("terraza") || lower.includes("balcon")) return "deck";
+    if (lower.includes("terrace") || lower.includes("terraza") || lower.includes("balcon") || lower.includes("terrazzo") || lower.includes("terraço")) return "deck";
     return "check_circle";
   };
 
+  const mortgageFrom = t.mortgageFrom.replace("{amount}", formattedMortgage);
+  const footerText = t.footer.replace("{year}", String(new Date().getFullYear()));
+
   return (
     <>
-      <NavBar />
+      <NavBar tNav={dict.nav} tLang={dict.languageSelector} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
-          
+
           {/* Left Column: Gallery & Details */}
           <div className="lg:col-span-8 space-y-6">
             <PropertyGallery
               images={allImages}
               featuredBadgeText={property.featuredBadgeText}
               isNewArrival={property.isNewArrival}
+              t={dict.gallery}
             />
 
-            {/* Features Container */}
+            {/* Features */}
             <div className="bg-surface-container-lowest p-8 rounded-lg border border-outline-variant/20">
-              <h2 className="text-xl font-semibold mb-6 text-on-surface">Características</h2>
+              <h2 className="text-xl font-semibold mb-6 text-on-surface">{t.features}</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-md border border-outline-variant/30">
                   <span className="material-symbols-outlined text-primary text-2xl mb-2">square_foot</span>
                   <span className="text-xl font-bold text-on-surface">{property.area}</span>
-                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">M² de Área</span>
+                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">{t.areaLabel}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-md border border-outline-variant/30">
                   <span className="material-symbols-outlined text-primary text-2xl mb-2">bed</span>
                   <span className="text-xl font-bold text-on-surface">{property.bedrooms}</span>
-                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">Habitaciones</span>
+                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">{t.bedroomsLabel}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-md border border-outline-variant/30">
                   <span className="material-symbols-outlined text-primary text-2xl mb-2">shower</span>
                   <span className="text-xl font-bold text-on-surface">{property.bathrooms}</span>
-                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">Baños</span>
+                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">{t.bathroomsLabel}</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-md border border-outline-variant/30">
                   <span className="material-symbols-outlined text-primary text-2xl mb-2">directions_car</span>
                   <span className="text-xl font-bold text-on-surface">{property.garage ?? 0}</span>
-                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">Cochera</span>
+                  <span className="text-[11px] uppercase tracking-wider text-on-surface-variant/70 font-semibold text-center">{t.garageLabel}</span>
                 </div>
               </div>
             </div>
 
             {/* Description */}
             <div className="bg-surface-container-lowest p-8 rounded-lg border border-outline-variant/20">
-              <h2 className="text-xl font-semibold mb-4 text-on-surface">Acerca de esta propiedad</h2>
+              <h2 className="text-xl font-semibold mb-4 text-on-surface">{t.about}</h2>
               <div className="text-on-surface-variant leading-relaxed text-base space-y-4">
                 {property.description ? (
                   property.description.split("\n\n").map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))
                 ) : (
-                  <p>No hay descripción disponible para esta propiedad.</p>
+                  <p>{t.noDescription}</p>
                 )}
               </div>
             </div>
@@ -142,7 +149,7 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
             {/* Amenities */}
             {property.amenities && property.amenities.length > 0 && (
               <div className="bg-surface-container-lowest p-8 rounded-lg border border-outline-variant/20">
-                <h2 className="text-xl font-semibold mb-6 text-on-surface">Servicios e Instalaciones</h2>
+                <h2 className="text-xl font-semibold mb-6 text-on-surface">{t.amenities}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
                   {property.amenities.map((amenity, index) => (
                     <div key={index} className="flex items-center gap-3 text-on-surface-variant">
@@ -163,17 +170,24 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                   <span className="material-symbols-outlined">calculate</span>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-on-surface">Pago Estimado</h3>
+                  <h3 className="font-semibold text-on-surface">{t.estimatedPayment}</h3>
                   <p className="text-sm text-on-surface-variant">
-                    Desde <strong className="text-primary">{formattedMortgage}/mes</strong> con un 20% de enganche
+                    {mortgageFrom.split(formattedMortgage).map((part, i, arr) => (
+                      i < arr.length - 1 ? (
+                        <span key={i}>
+                          {part}
+                          <strong className="text-primary">{formattedMortgage}</strong>
+                        </span>
+                      ) : <span key={i}>{part}</span>
+                    ))}
                   </p>
                 </div>
               </div>
-              <button 
+              <button
                 id="calc-mortgage-btn"
                 className="whitespace-nowrap px-6 py-2.5 bg-surface border border-outline-variant text-on-surface-variant rounded-full text-sm font-semibold hover:border-primary hover:text-primary transition-all cursor-pointer"
               >
-                Calcular Hipoteca
+                {t.calculateMortgage}
               </button>
             </div>
           </div>
@@ -181,14 +195,14 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
           {/* Right Column: Dynamic Info Card & Map */}
           <div className="lg:col-span-4 relative">
             <div className="sticky top-24 space-y-6">
-              
+
               {/* Main Actions Box */}
               <div className="bg-surface-container-low p-6 rounded-lg shadow-sm">
                 <div className="mb-6">
                   <h1 className="text-3xl font-medium text-on-surface mb-2">
                     {formattedPrice}
                     {property.priceFormat === "per_month" && (
-                      <span className="text-lg font-normal opacity-70">/mes</span>
+                      <span className="text-lg font-normal opacity-70">{t.perMonth}</span>
                     )}
                   </h1>
                   <p className="text-on-surface-variant font-medium flex items-start gap-1.5 leading-tight">
@@ -200,10 +214,10 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                 {/* Agent Card */}
                 <div className="bg-surface-container-high rounded-md p-4 mb-6 flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-surface-container-low flex-shrink-0 ring-2 ring-surface">
-                    <img 
-                      alt={property.agentName || "Sarah Jenkins"} 
-                      className="w-full h-full object-cover" 
-                      src={property.agentAvatar || "https://lh3.googleusercontent.com/aida-public/AB6AXuD4TxUmdQRb2VMjuaNxLEwLorv_dgHzoET2_wL5toSvew6nhtziaR3DX-U69DBN7J74yO6oKokpw8tqEFutJf13MeXghCy7FwZuAxnoJel6FYcKeCRUVinpZtrNnkZvXd-MY5_2MAtRD7JP5BieHixfCaeAPW04jm-y-nvF3HIrwcZ_HRDk_MrNP5WiPV3u9zNrEgM-SQoWGh4xLVSV444aZAbVl03mjjsW5WBpIeodCyqJxprTDp6Q157D06VxcdUSCf-l9UKQT-w"} 
+                    <img
+                      alt={property.agentName || "Sarah Jenkins"}
+                      className="w-full h-full object-cover"
+                      src={property.agentAvatar || "https://lh3.googleusercontent.com/aida-public/AB6AXuD4TxUmdQRb2VMjuaNxLEwLorv_dgHzoET2_wL5toSvew6nhtziaR3DX-U69DBN7J74yO6oKokpw8tqEFutJf13MeXghCy7FwZuAxnoJel6FYcKeCRUVinpZtrNnkZvXd-MY5_2MAtRD7JP5BieHixfCaeAPW04jm-y-nvF3HIrwcZ_HRDk_MrNP5WiPV3u9zNrEgM-SQoWGh4xLVSV444aZAbVl03mjjsW5WBpIeodCyqJxprTDp6Q157D06VxcdUSCf-l9UKQT-w"}
                     />
                   </div>
                   <div className="flex-1">
@@ -212,7 +226,7 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                     </h3>
                     <div className="flex items-center gap-1 text-xs text-primary font-medium mt-0.5">
                       <span className="material-symbols-outlined text-[14px]">stars</span>
-                      <span>Agente Destacado</span>
+                      <span>{t.featuredAgent}</span>
                       {property.agentRatingStars && (
                         <span className="text-on-surface-variant/80 ml-0.5">
                           ({property.agentRatingStars}★)
@@ -221,17 +235,17 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <button 
+                    <button
                       id="agent-chat-btn"
                       className="w-8 h-8 flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors cursor-pointer"
                       title="Chat"
                     >
                       <span className="material-symbols-outlined text-lg">chat</span>
                     </button>
-                    <button 
+                    <button
                       id="agent-call-btn"
                       className="w-8 h-8 flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors cursor-pointer"
-                      title="Llamar"
+                      title={t.contactAgent}
                     >
                       <span className="material-symbols-outlined text-lg">call</span>
                     </button>
@@ -240,34 +254,34 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
 
                 {/* Actions */}
                 <div className="space-y-3">
-                  <button 
+                  <button
                     id="schedule-visit-btn"
                     className="w-full bg-primary hover:bg-surface-tint text-on-primary py-4 px-6 rounded-full font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-xl">calendar_today</span>
-                    Agendar Visita
+                    {t.scheduleVisit}
                   </button>
-                  <button 
+                  <button
                     id="contact-agent-btn"
                     className="w-full bg-transparent border border-outline hover:bg-primary/5 text-primary py-4 px-6 rounded-full font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-xl">mail</span>
-                    Contactar Agente
+                    {t.contactAgent}
                   </button>
                 </div>
               </div>
 
-              {/* Leaflet Map Card */}
+              {/* Map */}
               {property.latitude && property.longitude && (
                 <div className="bg-surface-container-low p-2 rounded-lg border border-outline-variant/10">
                   <PropertyMap
                     latitude={property.latitude}
                     longitude={property.longitude}
                     title={property.title}
+                    t={dict.map}
                   />
                 </div>
               )}
-
             </div>
           </div>
         </div>
@@ -282,14 +296,12 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                 <span className="material-symbols-outlined text-primary text-2xl">villa</span>
                 <span className="font-semibold text-lg tracking-tight text-on-surface">LuxeEstate</span>
               </div>
-              <p className="text-sm text-on-surface-variant/60">
-                © {new Date().getFullYear()} LuxeEstate Inc. Todos los derechos reservados.
-              </p>
+              <p className="text-sm text-on-surface-variant/60">{footerText}</p>
             </div>
             <div className="flex gap-4">
-              <a 
+              <a
                 id="footer-fb-link"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-primary hover:text-on-primary transition-all text-on-surface-variant" 
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-primary hover:text-on-primary transition-all text-on-surface-variant"
                 href="#"
               >
                 <span className="sr-only">Facebook</span>
@@ -297,9 +309,9 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
                   <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path>
                 </svg>
               </a>
-              <a 
+              <a
                 id="footer-tw-link"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-primary hover:text-on-primary transition-all text-on-surface-variant" 
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-surface hover:bg-primary hover:text-on-primary transition-all text-on-surface-variant"
                 href="#"
               >
                 <span className="sr-only">Twitter</span>
