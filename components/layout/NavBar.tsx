@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function NavBar() {
   return (
     <nav className="sticky top-0 z-50 bg-surface-container/95 backdrop-blur-md border-b border-outline/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+          <Link href="/" className="flex-shrink-0 flex items-center gap-3 cursor-pointer">
             <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
               <span className="material-symbols-outlined text-on-primary">
                 apartment
@@ -12,7 +14,7 @@ export default function NavBar() {
             <span className="text-xl font-medium tracking-tight text-on-surface">
               LuxeEstate
             </span>
-          </div>
+          </Link>
           <div className="hidden md:flex items-center space-x-1">
             <a
               className="text-primary font-semibold text-sm px-4 py-2 rounded-full bg-primary-container"

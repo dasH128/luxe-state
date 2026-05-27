@@ -33,6 +33,16 @@ export interface PropertyRow {
   featured_badge_text: string | null;
   is_new_arrival: boolean;
   created_at: string;
+  
+  // New details fields
+  description?: string;
+  amenities?: string[];
+  latitude?: number;
+  longitude?: number;
+  garage?: number;
+  agent_name?: string;
+  agent_avatar?: string;
+  agent_rating_stars?: number;
 }
 
 // ─── Pagination Metadata ──────────────────────────────────────────────────────
@@ -60,6 +70,7 @@ export interface PaginatedProperties {
 export function mapPropertyRow(row: PropertyRow): Property {
   return {
     id: row.slug,
+    dbId: row.id,
     title: row.title,
     address: row.address,
     price: Number(row.price),
@@ -74,6 +85,14 @@ export function mapPropertyRow(row: PropertyRow): Property {
     isFeatured: row.is_featured,
     featuredBadgeText: row.featured_badge_text ?? undefined,
     isNewArrival: row.is_new_arrival,
+    description: row.description,
+    amenities: row.amenities,
+    latitude: row.latitude ? Number(row.latitude) : undefined,
+    longitude: row.longitude ? Number(row.longitude) : undefined,
+    garage: row.garage,
+    agentName: row.agent_name,
+    agentAvatar: row.agent_avatar,
+    agentRatingStars: row.agent_rating_stars ? Number(row.agent_rating_stars) : undefined,
   };
 }
 
@@ -141,4 +160,49 @@ export async function fetchFeaturedProperties(): Promise<Property[]> {
   }
 
   return (data as PropertyRow[]).map(mapPropertyRow);
+}
+
+/**
+ * Fetches a single property by its unique slug.
+ */
+export async function fetchPropertyBySlug(slug: string): Promise<Property | null> {
+  const supabase = createServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to fetch property by slug: ${error.message}`);
+  }
+
+  if (!data) return null;
+
+  return mapPropertyRow(data as PropertyRow);
+}
+
+/**
+ * Fetches the collection of images for a specific property ID.
+ */
+export async function fetchPropertyImages(
+  propertyId: number
+): Promise<{ url: string; alt: string }[]> {
+  const supabase = createServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("property_images")
+    .select("image_url, image_alt")
+    .eq("property_id", propertyId)
+    .order("display_order", { ascending: true });
+
+  if (error) {
+    throw new Error(`Failed to fetch property images: ${error.message}`);
+  }
+
+  return (data || []).map((img) => ({
+    url: img.image_url,
+    alt: img.image_alt,
+  }));
 }

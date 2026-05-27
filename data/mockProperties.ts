@@ -3,6 +3,7 @@ export type PropertyStatus = 'FOR SALE' | 'FOR RENT';
 
 export interface Property {
   id: string;
+  dbId?: number; // DB ID (bigint)
   title: string;
   address: string;
   price: number;
@@ -17,6 +18,16 @@ export interface Property {
   isFeatured?: boolean;
   featuredBadgeText?: string;
   isNewArrival?: boolean;
+  
+  // Additional fields for details screen
+  description?: string;
+  amenities?: string[];
+  latitude?: number;
+  longitude?: number;
+  garage?: number;
+  agentName?: string;
+  agentAvatar?: string;
+  agentRatingStars?: number;
 }
 
 export const featuredProperties: Property[] = [
