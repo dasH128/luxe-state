@@ -28,6 +28,9 @@ export interface Property {
   agentName?: string;
   agentAvatar?: string;
   agentRatingStars?: number;
+
+  // All property images ordered by display_order (index 0 = primary/thumbnail)
+  images?: { url: string; alt: string }[];
 }
 
 export const featuredProperties: Property[] = [

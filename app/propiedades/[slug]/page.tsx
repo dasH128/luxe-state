@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import NavBar from "@/components/layout/NavBar";
 import PropertyGallery from "@/components/ui/PropertyGallery";
-import { fetchPropertyBySlug, fetchPropertyImages } from "@/lib/properties";
+import { fetchPropertyBySlug } from "@/lib/properties";
 
 import PropertyMap from "@/components/ui/PropertyMap";
 
@@ -39,14 +39,9 @@ export default async function PropertyDetailsPage({ params }: PropertyDetailsPro
     notFound();
   }
 
-  // Fetch secondary images from Supabase
-  const secondaryImages = property.dbId ? await fetchPropertyImages(property.dbId) : [];
-
-  // Combine main image and secondary images
-  const allImages = [
-    { url: property.imageUrl, alt: property.imageAlt },
-    ...secondaryImages,
-  ];
+  // All images come embedded in the property (ordered by display_order ASC).
+  // Index 0 is the primary/thumbnail image.
+  const allImages = property.images ?? [];
 
   // Format price
   const formattedPrice = new Intl.NumberFormat("en-US", {

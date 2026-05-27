@@ -12,8 +12,18 @@ export const PAGE_SIZE = 8;
 // ─── DB Row Type ──────────────────────────────────────────────────────────────
 
 /**
- * Shape returned directly from the `properties` table in Supabase.
+ * Shape of each row in the `property_images` table.
+ */
+export interface PropertyImageRow {
+  image_url: string;
+  image_alt: string;
+  display_order: number;
+}
+
+/**
+ * Shape returned by Supabase when joining `properties` with `property_images`.
  * Column names use snake_case to match the Postgres schema.
+ * `property_images` is ordered by `display_order` ASC; index 0 is the primary/thumbnail.
  */
 export interface PropertyRow {
   id: number;
@@ -25,16 +35,15 @@ export interface PropertyRow {
   bedrooms: number;
   bathrooms: number;
   area_sqm: number;
-  image_url: string;
-  image_alt: string;
   property_type: PropertyType;
   status: PropertyStatus;
   is_featured: boolean;
   featured_badge_text: string | null;
   is_new_arrival: boolean;
   created_at: string;
-  
-  // New details fields
+  property_images: PropertyImageRow[];
+
+  // Detail fields
   description?: string;
   amenities?: string[];
   latitude?: number;
@@ -61,13 +70,26 @@ export interface PaginatedProperties {
   pagination: PaginationMeta;
 }
 
+// ─── Select string ────────────────────────────────────────────────────────────
+
+/**
+ * Reusable Supabase select string that includes the `property_images` relation.
+ * The ordering of the nested relation is applied separately via `.order()`.
+ */
+const PROPERTY_SELECT = "*, property_images(image_url, image_alt, display_order)";
+
 // ─── Mapper ───────────────────────────────────────────────────────────────────
 
 /**
- * Converts a Supabase DB row into the `Property` UI type used by components.
- * Centralising the mapping here keeps components decoupled from the DB schema.
+ * Converts a Supabase DB row (with embedded property_images) into the
+ * `Property` UI type used by components.
+ * `property_images` must already be sorted by `display_order` ASC so that
+ * index 0 is the primary/thumbnail image.
  */
 export function mapPropertyRow(row: PropertyRow): Property {
+  const imgs = row.property_images ?? [];
+  const primary = imgs[0];
+
   return {
     id: row.slug,
     dbId: row.id,
@@ -78,8 +100,9 @@ export function mapPropertyRow(row: PropertyRow): Property {
     bedrooms: row.bedrooms,
     bathrooms: Number(row.bathrooms),
     area: Number(row.area_sqm),
-    imageUrl: row.image_url,
-    imageAlt: row.image_alt,
+    imageUrl: primary?.image_url ?? "",
+    imageAlt: primary?.image_alt ?? "",
+    images: imgs.map((img) => ({ url: img.image_url, alt: img.image_alt })),
     type: row.property_type,
     status: row.status,
     isFeatured: row.is_featured,
@@ -92,7 +115,9 @@ export function mapPropertyRow(row: PropertyRow): Property {
     garage: row.garage,
     agentName: row.agent_name,
     agentAvatar: row.agent_avatar,
-    agentRatingStars: row.agent_rating_stars ? Number(row.agent_rating_stars) : undefined,
+    agentRatingStars: row.agent_rating_stars
+      ? Number(row.agent_rating_stars)
+      : undefined,
   };
 }
 
@@ -118,9 +143,10 @@ export async function fetchNewInMarketProperties(
 
   const { data, count, error } = await supabase
     .from("properties")
-    .select("*", { count: "exact" })
+    .select(PROPERTY_SELECT, { count: "exact" })
     .eq("is_featured", false)
     .order("id", { ascending: true })
+    .order("display_order", { referencedTable: "property_images", ascending: true })
     .range(from, to);
 
   if (error) {
@@ -151,9 +177,10 @@ export async function fetchFeaturedProperties(): Promise<Property[]> {
 
   const { data, error } = await supabase
     .from("properties")
-    .select("*")
+    .select(PROPERTY_SELECT)
     .eq("is_featured", true)
-    .order("id", { ascending: true });
+    .order("id", { ascending: true })
+    .order("display_order", { referencedTable: "property_images", ascending: true });
 
   if (error) {
     throw new Error(`Failed to fetch featured properties: ${error.message}`);
@@ -163,15 +190,19 @@ export async function fetchFeaturedProperties(): Promise<Property[]> {
 }
 
 /**
- * Fetches a single property by its unique slug.
+ * Fetches a single property by its unique slug, including all its images
+ * ordered by display_order (index 0 = primary/thumbnail).
  */
-export async function fetchPropertyBySlug(slug: string): Promise<Property | null> {
+export async function fetchPropertyBySlug(
+  slug: string
+): Promise<Property | null> {
   const supabase = createServerSupabaseClient();
 
   const { data, error } = await supabase
     .from("properties")
-    .select("*")
+    .select(PROPERTY_SELECT)
     .eq("slug", slug)
+    .order("display_order", { referencedTable: "property_images", ascending: true })
     .maybeSingle();
 
   if (error) {
@@ -181,28 +212,4 @@ export async function fetchPropertyBySlug(slug: string): Promise<Property | null
   if (!data) return null;
 
   return mapPropertyRow(data as PropertyRow);
-}
-
-/**
- * Fetches the collection of images for a specific property ID.
- */
-export async function fetchPropertyImages(
-  propertyId: number
-): Promise<{ url: string; alt: string }[]> {
-  const supabase = createServerSupabaseClient();
-
-  const { data, error } = await supabase
-    .from("property_images")
-    .select("image_url, image_alt")
-    .eq("property_id", propertyId)
-    .order("display_order", { ascending: true });
-
-  if (error) {
-    throw new Error(`Failed to fetch property images: ${error.message}`);
-  }
-
-  return (data || []).map((img) => ({
-    url: img.image_url,
-    alt: img.image_alt,
-  }));
 }
