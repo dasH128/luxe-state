@@ -9,6 +9,17 @@ import {
 
 export const PAGE_SIZE = 8;
 
+// ─── Filter Types ─────────────────────────────────────────────────────────────
+
+export interface PropertyFilters {
+  location?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  propertyType?: string;
+  minBedrooms?: number;
+  minBathrooms?: number;
+}
+
 // ─── DB Row Type ──────────────────────────────────────────────────────────────
 
 /**
@@ -133,7 +144,8 @@ export function mapPropertyRow(row: PropertyRow): Property {
  * (insertion order = chronological order given identity PK).
  */
 export async function fetchNewInMarketProperties(
-  page: number = 1
+  page: number = 1,
+  filters: PropertyFilters = {}
 ): Promise<PaginatedProperties> {
   const supabase = createServerSupabaseClient();
 
@@ -141,10 +153,32 @@ export async function fetchNewInMarketProperties(
   const from = (safePage - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
-  const { data, count, error } = await supabase
+  // Start with the base query and apply filters progressively
+  let query = supabase
     .from("properties")
     .select(PROPERTY_SELECT, { count: "exact" })
-    .eq("is_featured", false)
+    .eq("is_featured", false);
+
+  if (filters.location) {
+    query = query.ilike("address", `%${filters.location}%`);
+  }
+  if (filters.minPrice != null) {
+    query = query.gte("price", filters.minPrice);
+  }
+  if (filters.maxPrice != null) {
+    query = query.lte("price", filters.maxPrice);
+  }
+  if (filters.propertyType) {
+    query = query.eq("property_type", filters.propertyType);
+  }
+  if (filters.minBedrooms != null) {
+    query = query.gte("bedrooms", filters.minBedrooms);
+  }
+  if (filters.minBathrooms != null) {
+    query = query.gte("bathrooms", filters.minBathrooms);
+  }
+
+  const { data, count, error } = await query
     .order("id", { ascending: true })
     .order("display_order", { referencedTable: "property_images", ascending: true })
     .range(from, to);

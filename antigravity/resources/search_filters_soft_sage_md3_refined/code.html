@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Filters - Soft Sage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-tertiary-fixed": "#002023",
+                        "dark-surface-container": "#1C211B",
+                        "on-tertiary-fixed-variant": "#1e4d52",
+                        "dark-surface": "#10140F",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#bcebf0",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1a",
+                        "surface-container-highest": "#e4e2df",
+                        "outline-variant": "#c4c8c0",
+                        "primary-fixed-dim": "#bacbb7",
+                        "surface-container-low": "#F1F5EB",
+                        "on-secondary-fixed": "#161e14",
+                        "background": "#fbf9f6",
+                        "on-secondary-container": "#5c6558",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#536351",
+                        "surface-container": "#EBEFE5",
+                        "tertiary": "#1e4d52",
+                        "on-primary": "#ffffff",
+                        "secondary": "#586154",
+                        "on-surface": "#1b1c1a",
+                        "secondary-fixed-dim": "#c0c9ba",
+                        "on-secondary-fixed-variant": "#40493d",
+                        "tertiary-container": "#38656a",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#111f12",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#a0cfd4",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d9e3d2",
+                        "primary": "#3b4a3a",
+                        "surface-dim": "#dbdad7",
+                        "primary-container": "#D6E7D3",
+                        "on-primary-container": "#3b4b3b",
+                        "inverse-surface": "#30312f",
+                        "on-tertiary-container": "#b2e0e6",
+                        "inverse-primary": "#bacbb7",
+                        "dark-primary": "#BACBB7",
+                        "outline": "#72796F",
+                        "surface-container-high": "#E5EADF",
+                        "secondary-fixed": "#dce5d5",
+                        "primary-fixed": "#d6e7d2",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e4e2df",
+                        "surface-bright": "#fbf9f6",
+                        "surface": "#F7FBF1",
+                        "on-primary-fixed-variant": "#3b4b3b",
+                        "on-surface-variant": "#434842"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "1.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Work Sans", "sans-serif"],
+                        "display": ["Work Sans", "sans-serif"],
+                        "body": ["Work Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b4a3a;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            border: none;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b4a3a;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            border: none;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #D6E7D3;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background dark:bg-dark-surface text-on-surface dark:text-inverse-on-surface min-h-screen flex items-center justify-center p-4">
+<!-- Background Image Layer -->
+<div class="fixed inset-0 z-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoSh7bCIKgaMhgJnEWdRkH3_ZuDeg09ALe8WS9dD7gtkzKBf7CBqgpivJDNX8El0EYOWPKs4NS5QaEBHIkK-iuDlOX5WnEiUmUonb4qrsXXXB61Qd0zzUm4V7hcQnQd9-CdydTKt8_AtyEsW-wAdOh-oGpp2sl4g4c_gRocCsh__C8LfxXqjSY_2ZzS2zNluerhVwTNouiD4RTxwLFFLFgOW1zhJr2VoYULE6gl8X2Jy2r70A64l7u9QwknqtTd_rQ0OflanZyJBk'); background-size: cover; background-position: center;"></div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-10"></div>
+<!-- Main Modal Container -->
+<main class="relative z-20 w-full max-w-2xl bg-surface-container-high dark:bg-dark-surface-container rounded-3xl overflow-hidden flex flex-col max-h-[90vh]">
+<!-- Header -->
+<header class="px-6 py-4 flex justify-between items-center bg-surface-container-high dark:bg-dark-surface-container sticky top-0 z-30">
+<h1 class="text-xl font-medium text-on-surface dark:text-inverse-on-surface">Filters</h1>
+<button class="p-2 rounded-full hover:bg-on-surface/5 transition-colors text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-8">
+<!-- Section 1: Location -->
+<section>
+<label class="block text-sm font-medium text-on-surface-variant mb-3">Location</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-3 text-on-surface-variant group-focus-within:text-primary">location_on</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low dark:bg-dark-surface border-0 rounded-xl text-on-surface dark:text-inverse-on-surface placeholder-on-surface-variant/60 focus:ring-2 focus:ring-primary focus:bg-surface-container-highest transition-all" placeholder="City, neighborhood, or address" type="text" value="San Francisco, CA"/>
+</div>
+</section>
+<!-- Section 2: Price Range -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<label class="block text-sm font-medium text-on-surface-variant">Price Range</label>
+<span class="text-sm font-semibold text-primary">$1.2M – $4.5M</span>
+</div>
+<div class="relative h-10 flex items-center mb-6 px-2">
+<div class="absolute w-full h-1 bg-primary-container dark:bg-on-secondary-container/30 rounded-full">
+<div class="h-full bg-primary w-1/3 ml-[20%]"></div>
+</div>
+<div class="absolute left-[20%] w-5 h-5 bg-primary rounded-full shadow-sm cursor-pointer hover:ring-8 hover:ring-primary/10 transition-all -ml-2.5 z-10"></div>
+<div class="absolute left-[53%] w-5 h-5 bg-primary rounded-full shadow-sm cursor-pointer hover:ring-8 hover:ring-primary/10 transition-all -ml-2.5 z-10"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low dark:bg-dark-surface p-3 rounded-xl border border-outline-variant focus-within:border-primary transition-colors">
+<label class="block text-[11px] text-on-surface-variant font-medium mb-1">Min Price</label>
+<div class="flex items-center">
+<span class="text-on-surface-variant mr-1">$</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface dark:text-inverse-on-surface font-medium focus:ring-0 text-sm" type="text" value="1,200,000"/>
+</div>
+</div>
+<div class="bg-surface-container-low dark:bg-dark-surface p-3 rounded-xl border border-outline-variant focus-within:border-primary transition-colors">
+<label class="block text-[11px] text-on-surface-variant font-medium mb-1">Max Price</label>
+<div class="flex items-center">
+<span class="text-on-surface-variant mr-1">$</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface dark:text-inverse-on-surface font-medium focus:ring-0 text-sm" type="text" value="4,500,000"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Property Details -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Property Type -->
+<div class="space-y-3">
+<label class="block text-sm font-medium text-on-surface-variant">Property Type</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low dark:bg-dark-surface border-0 rounded-xl py-3 pl-4 pr-10 text-on-surface dark:text-inverse-on-surface appearance-none focus:ring-2 focus:ring-primary cursor-pointer">
+<option>Any Type</option>
+<option>House</option>
+<option>Apartment</option>
+<option>Condo</option>
+<option>Townhouse</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Rooms -->
+<div class="space-y-4">
+<!-- Beds -->
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium text-on-surface">Bedrooms</span>
+<div class="flex items-center space-x-3 bg-primary-container/30 dark:bg-dark-surface rounded-full p-1 border border-outline-variant">
+<button class="w-8 h-8 rounded-full bg-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="text-sm font-semibold w-4 text-center">3+</span>
+<button class="w-8 h-8 rounded-full bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary flex items-center justify-center hover:opacity-90 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Baths -->
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium text-on-surface">Bathrooms</span>
+<div class="flex items-center space-x-3 bg-primary-container/30 dark:bg-dark-surface rounded-full p-1 border border-outline-variant">
+<button class="w-8 h-8 rounded-full bg-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="text-sm font-semibold w-4 text-center">2+</span>
+<button class="w-8 h-8 rounded-full bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary flex items-center justify-center hover:opacity-90 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Amenities -->
+<section>
+<label class="block text-sm font-medium text-on-surface-variant mb-4">Amenities &amp; Features</label>
+<div class="flex flex-wrap gap-2">
+<!-- Pill Chips -->
+<label class="cursor-pointer group">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-primary bg-primary-container text-on-primary-container font-medium text-sm flex items-center gap-2 transition-all hover:brightness-95 peer-checked:bg-primary-container peer-checked:border-primary">
+<span class="material-symbols-outlined text-lg">pool</span>
+                            Swimming Pool
+                            <span class="material-symbols-outlined text-sm ml-1">check</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-outline text-on-surface-variant text-sm flex items-center gap-2 transition-all hover:bg-on-surface/5 peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container">
+<span class="material-symbols-outlined text-lg">fitness_center</span>
+                            Gym
+                        </div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-outline text-on-surface-variant text-sm flex items-center gap-2 transition-all hover:bg-on-surface/5 peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container">
+<span class="material-symbols-outlined text-lg">local_parking</span>
+                            Parking
+                        </div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-outline text-on-surface-variant text-sm flex items-center gap-2 transition-all hover:bg-on-surface/5 peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container">
+<span class="material-symbols-outlined text-lg">ac_unit</span>
+                            Air Conditioning
+                        </div>
+</label>
+<label class="cursor-pointer group">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-primary bg-primary-container text-on-primary-container font-medium text-sm flex items-center gap-2 transition-all hover:brightness-95 peer-checked:bg-primary-container peer-checked:border-primary">
+<span class="material-symbols-outlined text-lg">wifi</span>
+                            High-speed Wifi
+                            <span class="material-symbols-outlined text-sm ml-1">check</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-9 px-4 rounded-full border border-outline text-on-surface-variant text-sm flex items-center gap-2 transition-all hover:bg-on-surface/5 peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container">
+<span class="material-symbols-outlined text-lg">deck</span>
+                            Patio / Terrace
+                        </div>
+</label>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-dark-surface-container border-t border-outline-variant px-6 py-5 sticky bottom-0 z-30 flex items-center justify-between">
+<button class="text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">
+                Clear all
+            </button>
+<button class="bg-[#526251] hover:brightness-110 text-white px-8 h-12 rounded-full font-medium shadow-sm transition-all flex items-center gap-2 transform active:scale-95">
+                Show 124 Homes
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</footer>
+</main>
+</body></html>
