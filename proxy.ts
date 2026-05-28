@@ -11,6 +11,7 @@
  * corresponding dictionary file in dictionaries/.
  */
 
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
@@ -49,17 +50,44 @@ function getPreferredLocale(request: NextRequest): Locale {
   return DEFAULT_LOCALE;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Skip Next.js internals and static assets
+  // Skip Next.js internals, static assets, and auth routes
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
+    pathname.startsWith("/auth") ||
     pathname.includes(".")
   ) {
     return NextResponse.next();
   }
+
+  // Refresh Supabase auth session so tokens stay fresh across requests.
+  // The setAll callback mutates `authResponse` so auth cookies are preserved
+  // regardless of the locale routing branch we take below.
+  let authResponse = NextResponse.next({ request });
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          authResponse = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            authResponse.cookies.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+  await supabase.auth.getUser();
 
   // Check whether the path already starts with a supported locale segment
   const firstSegment = pathname.split("/")[1];
@@ -68,10 +96,9 @@ export function proxy(request: NextRequest) {
   );
 
   if (pathnameHasLocale) {
-    // Path is already locale-prefixed — just forward the locale to the layout.
-    const response = NextResponse.next();
-    response.headers.set("x-locale", firstSegment);
-    return response;
+    // Path is already locale-prefixed — forward locale header on the auth response.
+    authResponse.headers.set("x-locale", firstSegment);
+    return authResponse;
   }
 
   // No locale in path → redirect to locale-prefixed URL.
@@ -79,16 +106,21 @@ export function proxy(request: NextRequest) {
   const redirectUrl = request.nextUrl.clone();
   redirectUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
 
-  const response = NextResponse.redirect(redirectUrl);
+  const redirectResponse = NextResponse.redirect(redirectUrl);
+
+  // Copy any refreshed auth cookies onto the redirect response.
+  authResponse.cookies.getAll().forEach(({ name, value }) => {
+    redirectResponse.cookies.set(name, value);
+  });
 
   // Persist the detected locale so the next request skips detection.
-  response.cookies.set(COOKIE_NAME, locale, {
+  redirectResponse.cookies.set(COOKIE_NAME, locale, {
     path: "/",
     maxAge: COOKIE_MAX_AGE,
     sameSite: "lax",
   });
 
-  return response;
+  return redirectResponse;
 }
 
 export const config = {

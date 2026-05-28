@@ -7,6 +7,7 @@ import FeaturedCollections from "@/components/home/FeaturedCollections";
 import NewInMarket from "@/components/home/NewInMarket";
 import { fetchNewInMarketProperties, PropertyFilters } from "@/lib/properties";
 import { getDictionary, hasLocale } from "@/lib/i18n/dictionaries";
+import { createAuthServerClient } from "@/lib/supabase/server-auth";
 
 interface HomePageProps {
   params: Promise<{ lang: string }>;
@@ -101,9 +102,19 @@ export default async function HomePage({ params, searchParams }: HomePageProps) 
 
   const paginatedData = await fetchNewInMarketProperties(page, filters);
 
+  const supabase = await createAuthServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const navUser = user
+    ? {
+        avatar_url: user.user_metadata?.avatar_url ?? null,
+        full_name: user.user_metadata?.full_name ?? null,
+        email: user.email ?? null,
+      }
+    : null;
+
   return (
     <>
-      <NavBar tNav={dict.nav} tLang={dict.languageSelector} />
+      <NavBar lang={lang} tNav={dict.nav} tLang={dict.languageSelector} user={navUser} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         {/*
           HeroSection uses useSearchParams() internally, which requires

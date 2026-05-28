@@ -1,13 +1,22 @@
 import Link from "next/link";
 import LanguageSelector from "./LanguageSelector";
+import UserMenu from "@/components/auth/UserMenu";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-interface NavBarProps {
-  tNav: Dictionary["nav"];
-  tLang: Dictionary["languageSelector"];
+interface NavUser {
+  avatar_url?: string | null;
+  full_name?: string | null;
+  email?: string | null;
 }
 
-export default function NavBar({ tNav, tLang }: NavBarProps) {
+interface NavBarProps {
+  lang: string;
+  tNav: Dictionary["nav"];
+  tLang: Dictionary["languageSelector"];
+  user?: NavUser | null;
+}
+
+export default function NavBar({ lang, tNav, tLang, user }: NavBarProps) {
   return (
     <nav className="sticky top-0 z-50 bg-surface-container/95 backdrop-blur-md border-b border-outline/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,17 +78,22 @@ export default function NavBar({ tNav, tLang }: NavBarProps) {
 
             <div className="w-px h-8 bg-outline/20 mx-1" />
 
-            {/* Profile */}
-            <button className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-full bg-surface-variant overflow-hidden ring-2 ring-transparent hover:ring-primary transition-all">
-                <img
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                  data-alt="User profile portrait smiling"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAWhQZ663Bd08kmzjbOPmUk4UIxYooNONShMEFXLR-DtmVi6Oz-TiaY77SPwFk7g0OobkeZEOMvt6v29mSOD0Xm2g95WbBG3ZjWXmiABOUwGU0LOySRfVDo-JTXQ0-gtwjWxbmue0qDm91m-zEOEZwAW6iRFB1qC1bAU-wkjxm67Sbztq8w7srHkFT9bVEC86qG-FzhOBTomhAurNRmx9l8Yfqabk328NfdKuVLckgCdaPsNFE3yN65MeoRi05GA_gXIMwG4YDIeA"
-                />
-              </div>
-            </button>
+            {/* Profile / Sign in */}
+            {user ? (
+              <UserMenu
+                signOutLabel={tNav.signOut}
+                avatarUrl={user.avatar_url}
+                fullName={user.full_name}
+                email={user.email}
+              />
+            ) : (
+              <Link
+                href={`/${lang}/login`}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                {tNav.signIn}
+              </Link>
+            )}
           </div>
         </div>
       </div>

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { PaginationMeta } from "@/lib/properties";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+
+const FILTER_KEYS = ["location", "minPrice", "maxPrice", "type", "beds", "baths"] as const;
 
 interface PaginationControlsProps {
   pagination: PaginationMeta;
@@ -12,6 +14,7 @@ interface PaginationControlsProps {
 
 export default function PaginationControls({ pagination, t }: PaginationControlsProps) {
   const { lang } = useParams<{ lang?: string }>();
+  const searchParams = useSearchParams();
   const locale = lang ?? "en";
 
   const { page, totalPages, hasPrevPage, hasNextPage } = pagination;
@@ -25,14 +28,15 @@ export default function PaginationControls({ pagination, t }: PaginationControls
   const end = Math.min(totalPages, page + delta);
   for (let i = start; i <= end; i++) pageNumbers.push(i);
 
-  /** Build a locale-aware paginated URL, preserving existing search params. */
+  /** Build a locale-aware paginated URL, preserving only known filter params. */
   const pageHref = (p: number) => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      params.set("page", String(p));
-      return `/${locale}?${params.toString()}`;
-    }
-    return `/${locale}?page=${p}`;
+    const params = new URLSearchParams();
+    FILTER_KEYS.forEach((key) => {
+      const val = searchParams.get(key);
+      if (val) params.set(key, val);
+    });
+    params.set("page", String(p));
+    return `/${locale}?${params.toString()}`;
   };
 
   const btnBase =

@@ -7,7 +7,9 @@
     "buy": "Comprar",
     "rent": "Arrendar",
     "sell": "Vender",
-    "savedHomes": "Guardados"
+    "savedHomes": "Guardados",
+    "signIn": "Entrar",
+    "signOut": "Terminar sessão"
   },
   "languageSelector": {
     "label": "Idioma"
@@ -89,6 +91,21 @@
   "map": {
     "approximateLocation": "Localização aproximada",
     "loading": "A carregar mapa..."
+  },
+  "login": {
+    "title": "Bem-vindo ao LuxeEstate",
+    "subtitle": "Descubra propriedades exclusivas em todo o mundo.",
+    "continueWithGoogle": "Continuar com Google",
+    "continueWithGithub": "Continuar com GitHub",
+    "noAccount": "Não tem uma conta?",
+    "signUp": "Registar-se",
+    "privacyPolicy": "Política de Privacidade",
+    "termsOfService": "Termos de Serviço",
+    "helpCenter": "Centro de Ajuda",
+    "errorServerError": "O fornecedor de autenticação devolveu um erro. Verifique a configuração da sua aplicação OAuth.",
+    "errorAccessDenied": "Acesso negado. Por favor, tente novamente.",
+    "errorAuthFailed": "Erro ao iniciar sessão. Por favor, tente novamente.",
+    "errorUnexpected": "Ocorreu um erro inesperado. Por favor, tente novamente."
   },
   "propertyDetail": {
     "notFoundTitle": "Imóvel Não Encontrado - Luxe Estate",
