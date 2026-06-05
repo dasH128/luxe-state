@@ -21,6 +21,16 @@
   --color-surface-container: #efeeeb;
   --color-surface-container-high: #eae8e5;
   --color-surface-container-highest: #e4e2df;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline-variant: #c4c8c0;
+  --color-on-secondary: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-inverse-surface: #30312f;
+  --color-inverse-on-surface: #f2f0ed;
+  --color-surface-dim: #dbdad7;
 
   --font-sans: "Work Sans", sans-serif;
   --font-display: "Work Sans", sans-serif;

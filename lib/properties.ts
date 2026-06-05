@@ -224,6 +224,25 @@ export async function fetchFeaturedProperties(): Promise<Property[]> {
 }
 
 /**
+ * Fetches all properties without filters — used by the admin dashboard.
+ */
+export async function fetchAllProperties(): Promise<PropertyRow[]> {
+  const supabase = createServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("properties")
+    .select(PROPERTY_SELECT)
+    .order("created_at", { ascending: false })
+    .order("display_order", { referencedTable: "property_images", ascending: true });
+
+  if (error) {
+    throw new Error(`Failed to fetch all properties: ${error.message}`);
+  }
+
+  return (data as PropertyRow[]) ?? [];
+}
+
+/**
  * Fetches a single property by its unique slug, including all its images
  * ordered by display_order (index 0 = primary/thumbnail).
  */

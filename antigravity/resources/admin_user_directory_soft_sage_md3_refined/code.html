@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin User Directory - Soft Sage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "dark-surface-container": "#1C211B",
+                        "surface-container": "#efeeeb",
+                        "tertiary": "#1e4d52",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#161e14",
+                        "outline-variant": "#c4c8c0",
+                        "inverse-primary": "#bacbb7",
+                        "on-surface-variant": "#434842",
+                        "on-primary-container": "#102010",
+                        "surface-container-low": "#f5f3f0",
+                        "surface-container-highest": "#DFE4DA",
+                        "dark-primary": "#BACBB7",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#E5EADF",
+                        "secondary": "#586154",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2df",
+                        "primary-fixed": "#d6e7d2",
+                        "primary-container": "#D6E7D3",
+                        "on-secondary-fixed-variant": "#40493d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#30312f",
+                        "primary-fixed-dim": "#bacbb7",
+                        "on-tertiary-fixed-variant": "#1e4d52",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#002023",
+                        "primary": "#526251", // Soft Sage Primary
+                        "tertiary-fixed": "#bcebf0",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1c1a",
+                        "on-primary-fixed": "#111f12",
+                        "surface": "#F7FBF1",
+                        "on-surface": "#1b1c1a",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d9e3d2",
+                        "secondary-fixed-dim": "#c0c9ba",
+                        "surface-tint": "#536351",
+                        "surface-dim": "#dbdad7",
+                        "secondary-fixed": "#dce5d5",
+                        "tertiary-container": "#38656a",
+                        "tertiary-fixed-dim": "#a0cfd4",
+                        "on-secondary-container": "#5c6558",
+                        "background": "#fbf9f6",
+                        "dark-surface": "#10140F",
+                        "inverse-on-surface": "#f2f0ed",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3b4b3b",
+                        "surface-bright": "#fbf9f6",
+                        "outline": "#72796F",
+                        "on-tertiary-container": "#b2e0e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Work Sans", "sans-serif"],
+                        "display": ["Work Sans", "sans-serif"],
+                        "body": ["Work Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c8c0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #72796F; }
+        .user-card { transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out; }
+        .user-card:hover { transform: translateY(-1px); }
+    </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-inverse-on-surface font-sans min-h-screen flex flex-col antialiased">
+<nav class="bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto flex items-center justify-between h-16">
+<div class="flex items-center gap-12">
+<div class="flex-shrink-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">apartment</span>
+<span class="font-bold text-lg text-on-surface tracking-tight">LuxeEstate</span>
+</div>
+<div class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant hover:text-primary px-1 py-2 text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary px-1 py-2 text-sm font-medium transition-colors" href="#">Listings</a>
+<a class="text-primary border-b-2 border-primary px-1 py-2 text-sm font-medium" href="#">Users</a>
+<a class="text-on-surface-variant hover:text-primary px-1 py-2 text-sm font-medium transition-colors" href="#">Inquiries</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span>
+</button>
+<button class="flex items-center gap-2 ml-2">
+<div class="h-8 w-8 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">person</span>
+</div>
+</button>
+</div>
+</div>
+</nav>
+<header class="w-full pt-8 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<h1 class="text-3xl font-semibold tracking-tight text-on-surface">User Directory</h1>
+<p class="text-on-surface-variant mt-1 text-sm">Manage user access and roles for your properties.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+<div class="relative group w-full md:w-80">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons text-outline group-focus-within:text-primary text-xl">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-xl bg-surface-container-high dark:bg-dark-surface-container text-on-surface placeholder-on-surface-variant/50 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all text-sm" placeholder="Search by name, email..." type="text"/>
+</div>
+<button class="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-sm font-medium rounded-full text-on-primary hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all whitespace-nowrap">
+<span class="material-icons text-lg mr-2">add</span>
+                    Add User
+                </button>
+</div>
+</div>
+<div class="mt-8 flex gap-6 border-b border-outline-variant overflow-x-auto">
+<button class="pb-3 text-sm font-semibold text-primary border-b-2 border-primary">All Users</button>
+<button class="pb-3 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">Agents</button>
+<button class="pb-3 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">Brokers</button>
+<button class="pb-3 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">Admins</button>
+</div>
+</header>
+<main class="flex-grow px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pb-12 space-y-4">
+<div class="hidden md:grid grid-cols-12 gap-4 px-6 text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">
+<div class="col-span-4">User Details</div>
+<div class="col-span-3">Role &amp; Status</div>
+<div class="col-span-3">Performance</div>
+<div class="col-span-2 text-right">Actions</div>
+</div>
+<div class="user-card group relative bg-secondary-container rounded-xl p-5 border border-transparent flex flex-col md:grid md:grid-cols-12 gap-4 items-center">
+<div class="col-span-12 md:col-span-4 flex items-center w-full">
+<div class="relative flex-shrink-0">
+<img alt="Portrait of Sarah Miller" class="h-12 w-12 rounded-full object-cover border-2 border-surface-container-lowest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC56qX3A4ZIRCJqxha17327kptmQpANrrIT6CLj09DTQ7ZLjB0fF9cMlC1MCJKAs3hr5oUDilNrCcdzUdLAZtwX25YQblIBzVpUSa4XfyFc_WJDGvW0T1svVr884aNmze31Cl_2UkKik03EROGXyke1i6PuTAZaAtf8yMN8xLPJIAdQ5Gc1m_SqkCpADlwXPZ8fL-BWzj4Ck3PpZ1GjAGsyq9Ul9L3SmH_UnJzI-NbipFCmtQI2JJiB0TiUhogRjIBNn8TCUkubVhs"/>
+<span class="absolute bottom-0 right-0 block h-3 w-3 rounded-full bg-green-500 ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="ml-4 overflow-hidden">
+<div class="text-sm font-bold text-on-surface truncate">Sarah Miller</div>
+<div class="text-xs text-on-surface-variant truncate">sarah.miller@luxuryestates.com</div>
+<div class="mt-1 text-[10px] px-2 py-0.5 inline-block bg-surface-container-lowest/50 rounded text-on-surface-variant">ID: #USR-2941</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full flex items-center justify-between md:justify-start gap-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-container text-on-primary-container">
+                    Senior Broker
+                </span>
+<div class="flex items-center text-xs text-on-surface-variant">
+<span class="material-icons text-[14px] mr-1 text-primary">check_circle</span>
+                    Active
+                </div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Properties</div>
+<div class="text-sm font-semibold text-on-surface">24</div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Sales (YTD)</div>
+<div class="text-sm font-semibold text-on-surface">$4.2M</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-2 w-full flex justify-end relative">
+<button class="inline-flex items-center px-4 py-2 bg-surface-container-lowest text-xs font-medium rounded-full text-on-surface border border-outline-variant hover:bg-surface-container transition-colors w-full md:w-auto justify-center">
+                    Change Role
+                    <span class="material-icons text-[16px] ml-2">expand_more</span>
+</button>
+</div>
+</div>
+<div class="user-card group relative bg-surface-container-low rounded-xl p-5 border border-transparent hover:bg-secondary-container flex flex-col md:grid md:grid-cols-12 gap-4 items-center">
+<div class="col-span-12 md:col-span-4 flex items-center w-full">
+<div class="relative flex-shrink-0">
+<img alt="Portrait of Marcus Chen" class="h-12 w-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6y5hdg1R7gLFSihyqty_LGTd8uQTZHpyo_det0XoV6ak0U5H9xxuTlfFTXPP3vX9dhpeIETDGBcowSSiDyHVTXQm_0Xv8KXRj-n2PLGHHBlmSsYSxlZPErAGQSycUYUlDT1FNqac9hxwpfwQ3MjO4tdj7q9Pmb8WHgzBaOMain4vzaZbThFi3Hg9-qkhofOnAi7hJ1JD3EgK6Zu5iWLE8NDph0Uhd8iHYZHNUfUzBfJN1E6NRB2EKwbx7MmgWloP-YysiRt4IfrE"/>
+</div>
+<div class="ml-4 overflow-hidden">
+<div class="text-sm font-bold text-on-surface truncate">Marcus Chen</div>
+<div class="text-xs text-on-surface-variant truncate">marcus.c@luxuryestates.com</div>
+<div class="mt-1 text-[10px] px-2 py-0.5 inline-block bg-surface-container rounded text-on-surface-variant">ID: #USR-8821</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full flex items-center justify-between md:justify-start gap-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface-container-highest text-on-surface-variant">
+                    Agent
+                </span>
+<div class="flex items-center text-xs text-on-surface-variant">
+<span class="material-icons text-[14px] mr-1 text-outline">schedule</span>
+                    Away
+                </div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Properties</div>
+<div class="text-sm font-semibold text-on-surface">8</div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Sales (YTD)</div>
+<div class="text-sm font-semibold text-on-surface">$1.8M</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-2 w-full flex justify-end">
+<button class="inline-flex items-center px-4 py-2 bg-surface-container-lowest border border-outline-variant text-xs font-medium rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors w-full md:w-auto justify-center">
+                    Change Role
+                    <span class="material-icons text-[16px] ml-2">expand_more</span>
+</button>
+</div>
+</div>
+<div class="user-card relative bg-surface-container-low rounded-xl p-5 border border-transparent flex flex-col md:grid md:grid-cols-12 gap-4 items-center z-20">
+<div class="col-span-12 md:col-span-4 flex items-center w-full">
+<div class="relative flex-shrink-0">
+<img alt="Portrait of Elias Thorne" class="h-12 w-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxUenMO4Re0naHHGO3GB46gBwyGMA7GYH5XNQVi86xJtOVYUNoL1nn8Q65pwWZkyLQdR_vB2N8mOuxFtLT6blCwOerfNuVqSeqTpdrustLAO7-HYwjC_83sTmfBsuSmMXUPTAZub0b8Tgo2uGzoPZ2i98s_taTX232u4UPVO3NybNwYhzYw8FhvhRPAFvcI-QWnVtQO820Eex8lc8BoMd_fWRl3S6oU4opRnz9HCQOB15l5se_ousKRtbZcFE1JqcjKn1T1PrbGOE"/>
+<span class="absolute bottom-0 right-0 block h-3 w-3 rounded-full bg-yellow-500 ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="ml-4 overflow-hidden">
+<div class="text-sm font-bold text-on-surface truncate">Elias Thorne</div>
+<div class="text-xs text-on-surface-variant truncate">elias.thorne@luxuryestates.com</div>
+<div class="mt-1 text-[10px] px-2 py-0.5 inline-block bg-surface-container rounded text-on-surface-variant">ID: #USR-1029</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full flex items-center justify-between md:justify-start gap-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-on-surface text-surface">
+                    Administrator
+                </span>
+<div class="flex items-center text-xs text-on-surface-variant">
+<span class="material-icons text-[14px] mr-1 text-primary">check_circle</span>
+                    Active
+                </div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Properties</div>
+<div class="text-sm font-semibold text-on-surface">-</div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant">Access Level</div>
+<div class="text-sm font-semibold text-on-surface">Level 5</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-2 w-full flex justify-end relative">
+<button class="inline-flex items-center px-4 py-2 bg-primary text-on-primary text-xs font-medium rounded-full hover:bg-opacity-90 focus:outline-none transition-colors w-full md:w-auto justify-center">
+                    Change Role
+                    <span class="material-icons text-[16px] ml-2">expand_less</span>
+</button>
+<div class="absolute top-full right-0 mt-2 w-48 rounded-2xl bg-surface-container-high border border-outline-variant focus:outline-none overflow-hidden z-50 origin-top-right">
+<div aria-labelledby="options-menu" aria-orientation="vertical" class="py-1" role="menu">
+<a class="group flex items-center px-4 py-3 text-xs text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#" role="menuitem">
+<span class="material-icons text-sm mr-3">shield</span>
+                            Administrator
+                        </a>
+<a class="group flex items-center px-4 py-3 text-xs text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#" role="menuitem">
+<span class="material-icons text-sm mr-3">business_center</span>
+                            Broker
+                        </a>
+<a class="group flex items-center px-4 py-3 text-xs text-on-primary-container bg-primary-container font-medium transition-colors" href="#" role="menuitem">
+<span class="material-icons text-sm mr-3">support_agent</span>
+                            Agent
+                        </a>
+<a class="group flex items-center px-4 py-3 text-xs text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#" role="menuitem">
+<span class="material-icons text-sm mr-3">visibility</span>
+                            Viewer
+                        </a>
+<div class="border-t border-outline-variant my-1"></div>
+<a class="group flex items-center px-4 py-3 text-xs text-error hover:bg-error-container hover:text-on-error-container transition-colors" href="#" role="menuitem">
+<span class="material-icons text-sm mr-3">block</span>
+                            Suspend User
+                        </a>
+</div>
+</div>
+</div>
+</div>
+<div class="user-card group relative bg-surface-container-low rounded-xl p-5 border border-transparent hover:bg-secondary-container flex flex-col md:grid md:grid-cols-12 gap-4 items-center">
+<div class="col-span-12 md:col-span-4 flex items-center w-full">
+<div class="relative flex-shrink-0">
+<img alt="Portrait of Anna Koval" class="h-12 w-12 rounded-full object-cover grayscale opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9R6zvnu8j58sG4eUwo-9f00NJRnaHJllOxtW7NfLtjJiAJS9xgpRhQlnDfEULT1ntyQ00kNW93vDfqmwYwX1RCQPYBbvhlrs2VOAtipQyTT3C6te7SH_slUUdDRloL7IVp9QUnB8Ivo76jM9GbGTSedRCNENz2EG_QljoMFfWvhKp0s43vQePPAzlx8RC8KtwYuwd8ToaZVZxa2XoxnstlCppJhDJRvw5Ou981GU62MElNMA1fzr6yjX_QN1QSgdX--GMTBTb22I"/>
+</div>
+<div class="ml-4 overflow-hidden">
+<div class="text-sm font-bold text-on-surface-variant truncate">Anna Koval</div>
+<div class="text-xs text-on-surface-variant/70 truncate">anna.k@luxuryestates.com</div>
+<div class="mt-1 text-[10px] px-2 py-0.5 inline-block bg-surface-container rounded text-on-surface-variant/60">ID: #USR-3310</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full flex items-center justify-between md:justify-start gap-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface-container text-on-surface-variant/70">
+                    Viewer
+                </span>
+<div class="flex items-center text-xs text-on-surface-variant/60">
+<span class="material-icons text-[14px] mr-1">remove_circle_outline</span>
+                    Inactive
+                </div>
+</div>
+<div class="col-span-12 md:col-span-3 w-full grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant/60">Properties</div>
+<div class="text-sm font-semibold text-on-surface-variant/70">0</div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant/60">Last Login</div>
+<div class="text-sm font-semibold text-on-surface-variant/70">2mo ago</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-2 w-full flex justify-end">
+<button class="inline-flex items-center px-4 py-2 bg-surface-container-lowest border border-outline-variant text-xs font-medium rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors w-full md:w-auto justify-center">
+                    Change Role
+                    <span class="material-icons text-[16px] ml-2">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-outline-variant bg-surface py-6 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-on-surface-variant">
+                        Showing <span class="font-medium text-on-surface">1</span> to <span class="font-medium text-on-surface">5</span> of <span class="font-medium text-on-surface">42</span> users
+                    </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="relative z-0 inline-flex items-center gap-1">
+<a class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-icons">chevron_left</span>
+</a>
+<a aria-current="page" class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary text-sm font-medium rounded-full shadow-sm" href="#">
+                            1
+                        </a>
+<a class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container text-sm font-medium rounded-full transition-colors" href="#">
+                            2
+                        </a>
+<a class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container text-sm font-medium rounded-full transition-colors" href="#">
+                            3
+                        </a>
+<span class="px-2 text-on-surface-variant">...</span>
+<a class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container text-sm font-medium rounded-full transition-colors" href="#">
+                            8
+                        </a>
+<a class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="sr-only">Next</span>
+<span class="material-icons">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

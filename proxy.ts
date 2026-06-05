@@ -87,7 +87,25 @@ export async function proxy(request: NextRequest) {
       },
     }
   );
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Auth guard for /[lang]/admin/** — redirect to login if unauthenticated.
+  // Role check (must be admin) is enforced inside app/[lang]/admin/layout.tsx.
+  const segments = pathname.split("/");
+  if (segments[2] === "admin" && !user) {
+    const locale = (LOCALES as readonly string[]).includes(segments[1])
+      ? segments[1]
+      : DEFAULT_LOCALE;
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = `/${locale}/login`;
+    const loginRedirect = NextResponse.redirect(loginUrl);
+    authResponse.cookies.getAll().forEach(({ name, value }) => {
+      loginRedirect.cookies.set(name, value);
+    });
+    return loginRedirect;
+  }
 
   // Check whether the path already starts with a supported locale segment
   const firstSegment = pathname.split("/")[1];
